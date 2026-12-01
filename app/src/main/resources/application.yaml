@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: jobcopilot
+  docker:
+    compose:
+      # spring-boot:run is launched from app/, compose.yaml lives at the repository root
+      file: ../compose.yaml
+      lifecycle-management: start-only
