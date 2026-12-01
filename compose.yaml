@@ -1,0 +1,28 @@
+# Local infrastructure, started automatically by `./mvnw -pl app spring-boot:run`
+# (Spring Boot Docker Compose support). Local development credentials only, no secrets.
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_DB: jobcopilot
+      POSTGRES_USER: jobcopilot
+      POSTGRES_PASSWORD: jobcopilot
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18 images store data under /var/lib/postgresql (no longer /var/lib/postgresql/data)
+      - postgres-data:/var/lib/postgresql
+    labels:
+      # Tells Spring Boot to create the DataSource connection for this (non "postgres") image
+      org.springframework.boot.service-connection: postgres
+
+  ollama:
+    image: ollama/ollama:0.40.19
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  postgres-data:
+  ollama-data:
