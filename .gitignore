@@ -1,0 +1,25 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.properties
+
+# Personal data (resume, notes, STAR stories): never in the public repository
+/knowledge/
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.properties
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
