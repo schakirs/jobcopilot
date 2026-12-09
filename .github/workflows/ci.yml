@@ -19,5 +19,10 @@ jobs:
           java-version: '25'
           cache: maven
 
+      # The Maven wrapper downloads Maven with a single wget call and no retry:
+      # fetch it up front with a few attempts so a network blip does not fail the build.
+      - name: Download Maven via the wrapper
+        run: for i in 1 2 3; do ./mvnw -B -v && break; sleep 10; done
+
       - name: Build and unit tests
         run: ./mvnw -B -ntp verify
