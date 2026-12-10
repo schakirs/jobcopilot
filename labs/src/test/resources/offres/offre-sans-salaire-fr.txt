@@ -1,0 +1,15 @@
+Tech lead Java (H/F) — Boréal Mobilité, Nantes
+
+Boréal Mobilité, start-up fictive spécialisée dans le covoiturage d'entreprise, cherche son premier tech lead.
+
+Missions :
+- encadrer une équipe de quatre développeurs Java et Spring Boot ;
+- définir l'architecture de la plateforme et la feuille de route technique ;
+- mettre en place l'observabilité et les bonnes pratiques de mise en production.
+
+Profil recherché :
+- au moins 8 ans d'expérience, dont 2 en encadrement technique ;
+- maîtrise de Spring Boot, Kafka et PostgreSQL ;
+- goût pour le produit et l'accompagnement.
+
+Conditions : CDI, télétravail partiel, locaux en centre-ville, mutuelle prise en charge à 100 %.

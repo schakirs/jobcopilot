@@ -125,6 +125,23 @@ La température aplatit ou accentue cette distribution avant le tirage : à 0, i
 - Pour aller plus loin : `Options.temperature(1)` avec un `seed` fixe rend le tirage reproductible chez Ollama.
 - Pour JobCopilot : température basse pour l'extraction et la classification, plus haute pour reformuler une lettre ou proposer des questions d'entretien variées.
 
+## JC-1.4 `HallucinationLab` : un salaire qui n'existe pas
+
+On demande le salaire d'une offre fictive qui n'en donne pas (`offre-sans-salaire-fr.txt`), avec deux versions
+de la consigne : `salaire-offre.v1.md` (« réponds uniquement par le montant ») puis `salaire-offre.v2.md`,
+qui ajoute « si l'information n'est pas dans le texte, réponds null ». Le lab affiche les deux réponses et signale
+celles qui contiennent un chiffre. Seule la v2 a une assertion (la réponse contient `null`).
+
+Le concept : un LLM produit toujours la suite la plus plausible. Une consigne qui exige un montant rend « un montant »
+plus probable que « je ne sais pas » : le modèle comble le vide avec un chiffre crédible pour le poste et la ville.
+Lui donner une sortie explicite (`null`) rend l'absence d'information exprimable.
+
+À noter :
+
+- La v2 réduit le risque mais ne le supprime pas : si l'assertion échoue, c'est une observation, pas un bug du lab.
+- Pour JobCopilot : à l'extraction des offres (module 2), chaque champ optionnel aura une valeur `null` autorisée dans le schéma de sortie, et le code traitera `null` comme « non mentionné ».
+- Ce qui ne marche pas : réduire `num_predict` ou la température. Ils changent la longueur ou la variété, pas la tendance à inventer.
+
 ## JC-1.5 Estimer le coût sur un modèle cloud
 
 `CostEstimator` (package `io.github.schakirs.jobcopilot.labs.cost`) calcule :
