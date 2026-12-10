@@ -109,6 +109,22 @@ le nombre de caractères par token, le débit, puis le ratio FR / EN et le coût
 - Les tokens d'entrée comptent aussi la consigne système et le gabarit de conversation du modèle, pas seulement l'offre.
 - Le coût affiché n'est qu'un ordre de grandeur : Claude utilise un autre tokenizer que Llama.
 
+## JC-1.3 `TemperatureLab` : la même question cinq fois
+
+La même demande de résumé, cinq fois à `temperature` 0 puis cinq fois à 1. Le lab affiche chaque réponse
+et le nombre de réponses distinctes.
+
+Le concept : à chaque pas, le modèle calcule une probabilité pour chaque token possible, puis en tire un.
+La température aplatit ou accentue cette distribution avant le tirage : à 0, il prend toujours le plus probable ;
+à 1, il tire selon les probabilités brutes, donc des tokens moins probables passent et la suite diverge.
+
+À noter :
+
+- À 0, les réponses sont en général identiques, mais ce n'est pas une garantie : les calculs flottants sur GPU et le regroupement des requêtes peuvent faire varier un token, et tout le reste suit.
+- À 1, compare le fond et pas seulement la forme : les faits (poste, ville) restent-ils justes ?
+- Pour aller plus loin : `Options.temperature(1)` avec un `seed` fixe rend le tirage reproductible chez Ollama.
+- Pour JobCopilot : température basse pour l'extraction et la classification, plus haute pour reformuler une lettre ou proposer des questions d'entretien variées.
+
 ## JC-1.5 Estimer le coût sur un modèle cloud
 
 `CostEstimator` (package `io.github.schakirs.jobcopilot.labs.cost`) calcule :
