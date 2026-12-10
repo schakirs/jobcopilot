@@ -1,0 +1,15 @@
+Senior Java Developer — Acme Logiciels, Lyon
+
+Acme Logiciels, a fictional publisher of planning software for logistics, is growing its platform team.
+
+Responsibilities:
+- design and evolve Java 25 and Spring Boot microservices;
+- ensure code quality: reviews, automated tests, continuous integration;
+- mentor two junior developers and take part in architecture decisions.
+
+Requirements:
+- at least 7 years of experience with Java and Spring;
+- good command of PostgreSQL, Docker and REST APIs;
+- first experience with LLMs or RAG is a plus.
+
+Terms: permanent contract, remote work 3 days a week, salary between 60,000 and 70,000 euros gross per year.
