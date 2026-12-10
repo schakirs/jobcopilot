@@ -1,0 +1,15 @@
+Développeur Java senior (H/F) — Acme Logiciels, Lyon
+
+Acme Logiciels, éditeur fictif de solutions de planification pour la logistique, renforce son équipe plateforme.
+
+Missions :
+- concevoir et faire évoluer des microservices Java 25 et Spring Boot ;
+- garantir la qualité du code : revues, tests automatisés, intégration continue ;
+- accompagner deux développeurs juniors et participer aux choix d'architecture.
+
+Profil recherché :
+- au moins 7 ans d'expérience en Java et Spring ;
+- bonne maîtrise de PostgreSQL, Docker et des API REST ;
+- une première expérience avec les LLM ou le RAG est un plus.
+
+Conditions : CDI, télétravail 3 jours par semaine, salaire entre 60 000 et 70 000 euros bruts par an.

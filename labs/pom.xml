@@ -14,16 +14,54 @@
     <name>JobCopilot Labs</name>
     <description>Modules 1 and 2: raw LLM API labs (tokens, temperature, cost, prompts).</description>
 
+    <properties>
+        <!-- Labs that call a real LLM are tagged "llm" and skipped by default (CI has no model). -->
+        <labs.excludedGroups>llm</labs.excludedGroups>
+    </properties>
+
     <dependencies>
+        <!-- RestClient (Spring Framework 7) and Jackson 3 for JSON: raw HTTP calls, no Spring AI yet -->
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.assertj</groupId>
-            <artifactId>assertj-core</artifactId>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- JUnit 5, AssertJ, Spring Test (MockRestServiceServer) and JSONassert -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <excludedGroups>${labs.excludedGroups}</excludedGroups>
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/*Lab.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Run only the LLM labs, against a local Ollama: ./mvnw -pl labs test -Pllm -->
+        <profile>
+            <id>llm</id>
+            <properties>
+                <labs.excludedGroups/>
+                <groups>llm</groups>
+            </properties>
+        </profile>
+    </profiles>
 </project>

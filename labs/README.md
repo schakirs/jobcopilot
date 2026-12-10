@@ -77,6 +77,38 @@ qui sont facturés : c'est la base de l'estimation de coût du ticket JC-1.5.
 - Ajouter `"num_predict": 5` dans `options` : la réponse est coupée et `done_reason` vaut `length`.
 - Comparer `prompt_eval_count` avec la longueur du texte : environ 1 token pour 3 à 4 caractères en anglais, souvent plus de tokens en français.
 
+## Lancer les labs en Java
+
+Les labs qui appellent un vrai modèle sont marqués `@Tag("llm")` et exclus du build normal
+(`./mvnw verify` et la CI n'ont pas de modèle, et une réponse de LLM n'est pas déterministe).
+Avec Ollama démarré et le modèle téléchargé :
+
+```bash
+./mvnw -pl labs test -Pllm                                   # tous les labs
+./mvnw -pl labs test -Pllm -Dtest=TokenUsageLab              # un seul lab
+OLLAMA_MODEL=qwen3:8b ./mvnw -pl labs test -Pllm             # un autre modèle
+```
+
+`OLLAMA_BASE_URL` (défaut `http://localhost:11434`) et `OLLAMA_MODEL` (défaut `llama3.1:8b`) se règlent
+par variables d'environnement. Les résultats s'affichent dans la console : c'est à toi de les lire et de noter tes observations.
+
+`OllamaClient` (package `io.github.schakirs.jobcopilot.labs.ollama`) est l'équivalent Java du `curl` ci-dessus :
+un `RestClient` qui envoie un `ChatRequest` non streamé et lit `ChatResponse`. Son test unitaire,
+`OllamaClientTest`, n'a pas besoin d'Ollama : un faux serveur HTTP (`MockRestServiceServer`) vérifie
+le JSON envoyé et rejoue une réponse enregistrée.
+
+## JC-1.2 `TokenUsageLab` : le même texte en français et en anglais
+
+La même offre fictive (`src/test/resources/offres/`), en français puis en anglais, avec la même consigne
+(`prompts/resume-offre.v1.md`). Le lab affiche pour chaque langue les tokens d'entrée et de sortie,
+le nombre de caractères par token, le débit, puis le ratio FR / EN et le coût de 100 offres par jour sur Claude Sonnet 5.5.
+
+À noter :
+
+- Le ratio FR / EN. Les tokenizers sont surtout entraînés sur de l'anglais : un texte français se découpe en plus de tokens, donc coûte plus et remplit plus vite la fenêtre de contexte.
+- Les tokens d'entrée comptent aussi la consigne système et le gabarit de conversation du modèle, pas seulement l'offre.
+- Le coût affiché n'est qu'un ordre de grandeur : Claude utilise un autre tokenizer que Llama.
+
 ## JC-1.5 Estimer le coût sur un modèle cloud
 
 `CostEstimator` (package `io.github.schakirs.jobcopilot.labs.cost`) calcule :
