@@ -13,4 +13,17 @@
     <artifactId>jobcopilot-labs</artifactId>
     <name>JobCopilot Labs</name>
     <description>Modules 1 and 2: raw LLM API labs (tokens, temperature, cost, prompts).</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>

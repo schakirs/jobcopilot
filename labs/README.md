@@ -76,3 +76,27 @@ qui sont facturés : c'est la base de l'estimation de coût du ticket JC-1.5.
 - Relancer la même requête : `load_duration` chute, le modèle est déjà en mémoire.
 - Ajouter `"num_predict": 5` dans `options` : la réponse est coupée et `done_reason` vaut `length`.
 - Comparer `prompt_eval_count` avec la longueur du texte : environ 1 token pour 3 à 4 caractères en anglais, souvent plus de tokens en français.
+
+## JC-1.5 Estimer le coût sur un modèle cloud
+
+`CostEstimator` (package `io.github.schakirs.jobcopilot.labs.cost`) calcule :
+
+```
+coût d'un appel = tokens d'entrée × prix entrée / 1 M + tokens de sortie × prix sortie / 1 M
+```
+
+puis le multiplie par le volume (offres par jour, 30 jours par mois). Les prix sont dans
+`src/main/resources/pricing.properties`, en dollars par million de tokens : on les met à jour sans toucher au code.
+
+Ordre de grandeur pour 100 offres par jour, à 800 tokens d'entrée et 300 de sortie par offre
+(prix du 2026-12-10) :
+
+| Modèle | Par offre | Par mois |
+|---|---|---|
+| `claude-haiku-5-5` | 0,00023 $ | 0,69 $ |
+| `claude-sonnet-5-5` | 0,0046 $ | 13,80 $ |
+| `claude-opus-5-5` | 0,0092 $ | 27,60 $ |
+
+Deux leviers à retenir : la sortie coûte 5 fois plus cher que l'entrée (demander une réponse courte
+et structurée économise plus que raccourcir le prompt), et le choix du modèle fait varier le coût d'un facteur 40.
+Les vrais compteurs de tokens viendront des mesures de JC-1.2.
