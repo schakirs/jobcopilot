@@ -1,0 +1,22 @@
+{
+  "title": "Développeur Java",
+  "company": "Garrigue Santé",
+  "contractType": "FIXED_TERM",
+  "seniority": "CONFIRMED",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "ESB",
+    "PostgreSQL"
+  ],
+  "niceToHaveSkills": [
+    "FHIR"
+  ],
+  "remote": "HYBRID",
+  "location": "Montpellier",
+  "salaryMin": null,
+  "salaryMax": null,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
+  "currency": null
+}

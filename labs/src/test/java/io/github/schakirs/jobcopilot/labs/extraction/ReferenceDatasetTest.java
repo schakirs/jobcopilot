@@ -17,7 +17,7 @@ import tools.jackson.databind.json.JsonMapper;
  */
 class ReferenceDatasetTest {
 
-    static final int OFFER_COUNT = 15;
+    static final int OFFER_COUNT = 20;
 
     // Jackson 3 ignores unknown properties by default: turn it back on to catch a misspelled field name.
     private final JsonMapper mapper = JsonMapper.builder()

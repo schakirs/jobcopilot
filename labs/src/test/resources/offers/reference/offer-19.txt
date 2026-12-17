@@ -1,0 +1,11 @@
+Freelance — Architecte Java (H/F)
+
+Pour l'un de nos clients du secteur de l'énergie, le cabinet fictif Volta Staffing recherche un architecte Java freelance.
+
+Mission longue (12 mois et plus) à Paris, 3 jours sur site par semaine.
+Vous définirez l'architecture de la nouvelle plateforme de facturation et accompagnerez deux équipes de développement.
+
+Compétences : Java, Spring Boot, Kafka, Kubernetes, AWS.
+Expérience : 15 ans, dont 5 en architecture.
+
+TJM : à négocier selon profil.

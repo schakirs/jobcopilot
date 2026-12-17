@@ -1,0 +1,8 @@
+Développeur Java (H/F) — CDD 6 mois — Garrigue Santé, Montpellier
+
+Garrigue Santé (entreprise fictive) recrute en CDD pour accompagner le lancement de son nouveau portail patient.
+
+Missions : développement d'API Spring Boot, intégration avec un ESB, tests automatisés.
+Profil : 3 ans d'expérience en Java, connaissance de Spring Boot et de PostgreSQL. Des notions de FHIR sont appréciées.
+
+Télétravail : 2 jours par semaine. Rémunération : selon profil et expérience.

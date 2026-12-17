@@ -1,0 +1,9 @@
+Développeur Java senior — CDI ou freelance — Mistral Analytics, Marseille
+
+Mistral Analytics (start-up fictive) analyse les données de vent pour les parcs éoliens. Nous sommes ouverts aux deux formats de collaboration.
+
+Stack : Java, Spring Boot, ClickHouse, Kafka. Python serait un plus.
+Expérience : 6 ans minimum.
+
+En CDI : 58-66 K€ brut annuel. En freelance : TJM de 500 à 550 €.
+Télétravail : hybride, 2 jours sur site par semaine.

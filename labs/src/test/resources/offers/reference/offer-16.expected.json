@@ -1,0 +1,23 @@
+{
+  "title": "Développeur Java / Spring Boot senior",
+  "company": "Atelier Numérique du Rhône",
+  "contractType": "FREELANCE",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "niceToHaveSkills": [
+    "React"
+  ],
+  "remote": "FULL_REMOTE",
+  "location": "Lyon",
+  "salaryMin": null,
+  "salaryMax": null,
+  "dailyRateMin": 650,
+  "dailyRateMax": 650,
+  "currency": "EUR"
+}

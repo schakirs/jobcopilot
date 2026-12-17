@@ -1,0 +1,21 @@
+{
+  "title": "Architecte Java",
+  "company": null,
+  "contractType": "FREELANCE",
+  "seniority": "LEAD",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Kafka",
+    "Kubernetes",
+    "AWS"
+  ],
+  "niceToHaveSkills": [],
+  "remote": "HYBRID",
+  "location": "Paris",
+  "salaryMin": null,
+  "salaryMax": null,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
+  "currency": null
+}

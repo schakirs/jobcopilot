@@ -1,0 +1,22 @@
+{
+  "title": "Contract Java Developer",
+  "company": "Thamesbridge Insurance",
+  "contractType": "FREELANCE",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Oracle",
+    "Jenkins"
+  ],
+  "niceToHaveSkills": [
+    "Camunda"
+  ],
+  "remote": "HYBRID",
+  "location": "London",
+  "salaryMin": null,
+  "salaryMax": null,
+  "dailyRateMin": null,
+  "dailyRateMax": 550,
+  "currency": "GBP"
+}

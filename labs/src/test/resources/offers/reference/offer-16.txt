@@ -1,0 +1,10 @@
+Mission freelance — Développeur Java / Spring Boot senior (portage accepté)
+
+Atelier Numérique du Rhône (société fictive) cherche un renfort pour sa plateforme de réservation de salles.
+
+Durée : 9 mois. Démarrage : janvier.
+Environnement : Java 21, Spring Boot, PostgreSQL, Docker, GitHub Actions. Une connaissance de React est un plus.
+Expérience : 7 ans minimum.
+
+Mission 100 % en télétravail, avec une journée par mois dans nos locaux de Lyon.
+TJM : 650 € HT.
