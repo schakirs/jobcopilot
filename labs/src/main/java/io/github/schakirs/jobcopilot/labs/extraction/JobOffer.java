@@ -1,16 +1,18 @@
 package io.github.schakirs.jobcopilot.labs.extraction;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 
 /**
- * What we want to extract from a job offer. Every field is nullable on purpose: {@code null} means
- * "absent from the text", which lets the model say "I don't know" instead of inventing a value.
+ * What we want to extract from a job offer. Scalar fields are nullable on purpose: {@code null} means
+ * "absent from the text" (lists are empty instead), which lets the model say "I don't know" instead of inventing a value.
  * Salaries are yearly gross amounts, daily rates (TJM) are per day for freelance missions,
  * both in the offer's own currency, never converted.
- * Bean Validation arrives with JC-2.3.
+ * The order of the components is the order of the JSON schema, hence the order in which the model generates the fields.
  */
 public record JobOffer(
-        String title,
+        @NotBlank String title,
         String company,
         List<ContractType> contractTypes,
         Seniority seniority,
@@ -18,9 +20,9 @@ public record JobOffer(
         List<String> niceToHaveSkills,
         RemotePolicy remote,
         String location,
-        Integer salaryMin,
-        Integer salaryMax,
-        Integer dailyRateMin,
-        Integer dailyRateMax,
+        @Positive Integer salaryMin,
+        @Positive Integer salaryMax,
+        @Positive Integer dailyRateMin,
+        @Positive Integer dailyRateMax,
         String currency) {
 }

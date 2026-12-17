@@ -27,6 +27,7 @@
         <java.version>25</java.version>
         <spring-ai.version>2.0.3</spring-ai.version>
         <spring-modulith.version>2.1.3</spring-modulith.version>
+        <victools.version>5.0.0</victools.version>
     </properties>
 
     <dependencyManagement>
@@ -44,6 +45,12 @@
                 <version>${spring-modulith.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- JSON Schema from Java types (Jackson 3), used by the module 2 labs; Spring AI relies on it too -->
+            <dependency>
+                <groupId>com.github.victools</groupId>
+                <artifactId>jsonschema-generator</artifactId>
+                <version>${victools.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -7,6 +7,7 @@ import java.util.Objects;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Thin client for Ollama's {@code POST /api/chat}, written with RestClient and no AI framework,
@@ -36,7 +37,15 @@ public final class OllamaClient {
     }
 
     public ChatResult chat(List<Message> messages, Options options) {
-        ChatRequest request = new ChatRequest(model, List.copyOf(messages), false, options);
+        return chat(messages, options, null);
+    }
+
+    /**
+     * Same call, with a JSON schema in Ollama's {@code format} field: the server constrains the decoding,
+     * token by token, so that the answer is valid JSON matching the schema (form, not content).
+     */
+    public ChatResult chat(List<Message> messages, Options options, JsonNode schema) {
+        ChatRequest request = new ChatRequest(model, List.copyOf(messages), false, options, schema);
         ChatResponse response = restClient.post()
                 .uri("/api/chat")
                 .contentType(MediaType.APPLICATION_JSON)

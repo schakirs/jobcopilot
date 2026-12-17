@@ -13,6 +13,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Unit test without Ollama: a mock HTTP server checks the request we send and replays a recorded answer. */
 class OllamaClientTest {
@@ -77,5 +79,29 @@ class OllamaClientTest {
         client.chat(List.of(Message.user("ping")), Options.temperature(1));
 
         server.verify();
+    }
+
+    @Test
+    void sends_the_json_schema_in_the_format_field() {
+        server.expect(requestTo("http://ollama.test/api/chat"))
+                .andExpect(content().json("""
+                        {
+                          "model": "test-model",
+                          "stream": false,
+                          "messages": [{"role": "user", "content": "Extrais l'offre."}],
+                          "options": {"temperature": 0.0},
+                          "format": {"type": "object", "properties": {"title": {"type": "string"}}}
+                        }""", true))
+                .andRespond(withSuccess("""
+                        {"model": "test-model", "message": {"role": "assistant", "content": "{\\"title\\": \\"Dev\\"}"},
+                         "done_reason": "stop", "done": true, "total_duration": 1, "load_duration": 0,
+                         "prompt_eval_count": 10, "eval_count": 5, "eval_duration": 1}""", MediaType.APPLICATION_JSON));
+        JsonNode schema = JsonMapper.shared().readTree("""
+                {"type": "object", "properties": {"title": {"type": "string"}}}""");
+
+        ChatResult result = client.chat(List.of(Message.user("Extrais l'offre.")), Options.temperature(0), schema);
+
+        server.verify();
+        assertThat(result.content()).isEqualTo("{\"title\": \"Dev\"}");
     }
 }
