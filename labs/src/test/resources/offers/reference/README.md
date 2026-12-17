@@ -14,7 +14,7 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 |---|---|
 | `title` | L'intitulé du poste tel qu'écrit, sans « (H/F) » ni le nom de l'entreprise. |
 | `company` | L'employeur final. Si l'offre ne le nomme pas (« notre client »), `null`, jamais le nom du cabinet de recrutement. |
-| `contractType` | `PERMANENT` (CDI), `FIXED_TERM` (CDD), `FREELANCE` (mission, TJM, portage). Le type écrit l'emporte. Sinon on le déduit de la rémunération : salaire annuel → `PERMANENT`, TJM → `FREELANCE`. `null` si rien ne permet de conclure, ou si plusieurs types sont proposés (les montants de chaque type restent extraits). |
+| `contractTypes` | Liste parmi `PERMANENT` (CDI), `FIXED_TERM` (CDD), `FREELANCE` (mission, TJM, portage). Le type écrit l'emporte. Sinon on le déduit de la rémunération : salaire annuel → `PERMANENT`, TJM → `FREELANCE`. Plusieurs valeurs si l'offre propose plusieurs types (les montants de chaque type sont extraits). Liste vide si rien ne permet de conclure. |
 | `seniority` | `JUNIOR` : moins de 2 ans ou débutant. `CONFIRMED` : 2 à moins de 5 ans, ou « confirmé ». `SENIOR` : 5 ans ou plus, ou « senior ». Une durée chiffrée l'emporte sur l'adjectif. `LEAD` : le poste encadre une équipe (tech lead, lead dev, architecte qui encadre). `null` si rien n'est dit. |
 | `requiredSkills` | Toutes les technologies citées (missions, stack ou profil), sauf celles marquées appréciées. Pas de compétences humaines. Noms tels qu'écrits, sans version (« Java », pas « Java 21 »). |
 | `niceToHaveSkills` | Technologies « appréciées », « un plus », « un atout », « nice to have ». Liste vide si aucune. |
@@ -69,11 +69,11 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 | 14 | requiredSkills | « programmation concurrente » : compétence, pas une techno. | Exclue. |
 | 14 | remote | « télétravail partiel possible » : partiel (HYBRID) ou flou (null) ? | HYBRID (« partiel » est dans la règle). **À valider.** |
 | 15 | requiredSkills | Prometheus est dans les missions, pas dans les « must have ». | Retenu (toutes les technos citées). |
-| tous | contractType | Retour de Sami : distinguer CDI, CDD et freelance. Beaucoup d'offres ne le disent pas. | Champ ajouté ; `null` si non dit (01 et 10 disent CDI dans le texte). |
+| tous | contractTypes | Retour de Sami : distinguer CDI, CDD et freelance. Beaucoup d'offres ne le disent pas. | Champ ajouté ; `null` si non dit (01 et 10 disent CDI dans le texte). |
 | 06 | dailyRate | Retour de Sami : le TJM compte pour les missions freelance. | Champs `dailyRateMin` / `dailyRateMax` ajoutés : 550 et 600 EUR. |
 | 16 | remote | « 100 % en télétravail » mais une journée par mois à Lyon. | FULL_REMOTE : une journée par mois n'est pas un rythme hybride ; location Lyon. |
-| 17 | contractType | « Contract », « contractor », « outside IR35 » : vocabulaire britannique du freelance. | FREELANCE. |
+| 17 | contractTypes | « Contract », « contractor », « outside IR35 » : vocabulaire britannique du freelance. | FREELANCE. |
 | 18 | requiredSkills | « ESB » est une catégorie d'outil, pas un produit nommé. | Gardé : c'est la techno telle qu'écrite. **À valider.** |
 | 19 | seniority | Architecte qui accompagne deux équipes : LEAD ou SENIOR ? | LEAD (il encadre techniquement des équipes). |
-| 20 | contractType | CDI ou freelance au choix : l'enum n'a qu'une valeur. | `null` (règle ajoutée), salaire et TJM extraits tous les deux. |
-| 04, 05, 07, 09, 12, 14, 15 | contractType | Type non écrit, mais un salaire annuel est proposé. | Retour de Sami : PERMANENT, un salaire annuel n'est pas un TJM (règle modifiée). |
+| 20 | contractTypes | CDI ou freelance au choix : l'enum n'a qu'une valeur, et `null` confondait « inconnu » et « plusieurs ». | Retour de Sami : le champ devient une liste, `[PERMANENT, FREELANCE]` ; liste vide si inconnu (offre 03). |
+| 04, 05, 07, 09, 12, 14, 15 | contractTypes | Type non écrit, mais un salaire annuel est proposé. | Retour de Sami : PERMANENT, un salaire annuel n'est pas un TJM (règle modifiée). |

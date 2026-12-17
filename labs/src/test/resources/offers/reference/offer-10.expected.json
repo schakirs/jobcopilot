@@ -1,7 +1,9 @@
 {
   "title": "Architecte / Lead développeur Java",
   "company": null,
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "LEAD",
   "requiredSkills": [
     "Java",

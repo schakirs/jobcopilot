@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java senior",
   "company": "Breizh Énergies Vertes",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

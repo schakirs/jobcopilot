@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java Spring Boot",
   "company": "Piston Mobilité",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "CONFIRMED",
   "requiredSkills": [
     "Java",

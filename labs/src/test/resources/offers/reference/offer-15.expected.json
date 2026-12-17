@@ -1,7 +1,9 @@
 {
   "title": "Senior Java Developer",
   "company": "Calanque Software",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

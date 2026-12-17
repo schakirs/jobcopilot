@@ -1,7 +1,10 @@
 {
   "title": "Développeur Java senior",
   "company": "Mistral Analytics",
-  "contractType": null,
+  "contractTypes": [
+    "PERMANENT",
+    "FREELANCE"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

@@ -1,7 +1,9 @@
 {
   "title": "Ingénieur logiciel Java senior",
   "company": "Quantix Énergie",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

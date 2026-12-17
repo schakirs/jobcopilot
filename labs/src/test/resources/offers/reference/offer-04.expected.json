@@ -1,7 +1,9 @@
 {
   "title": "Senior Backend Engineer (Java)",
   "company": "Northwind Logistics",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

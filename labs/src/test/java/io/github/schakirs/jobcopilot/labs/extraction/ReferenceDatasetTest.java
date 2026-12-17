@@ -36,6 +36,7 @@ class ReferenceDatasetTest {
         JobOffer expected = mapper.readValue(LabResources.read("offers/reference/" + id + ".expected.json"), JobOffer.class);
 
         assertThat(expected.title()).as("%s: title not annotated yet", id).isNotBlank();
+        assertThat(expected.contractTypes()).as("%s: contractTypes", id).isNotNull().doesNotHaveDuplicates();
         assertThat(expected.requiredSkills()).as("%s: requiredSkills", id).isNotNull();
         assertThat(expected.niceToHaveSkills()).as("%s: niceToHaveSkills", id).isNotNull();
         boolean hasAmount = Stream.of(expected.salaryMin(), expected.salaryMax(), expected.dailyRateMin(), expected.dailyRateMax())

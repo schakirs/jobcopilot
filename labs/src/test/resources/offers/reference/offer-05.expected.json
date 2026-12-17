@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java confirmé",
   "company": "Altitude Aéro Services",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "CONFIRMED",
   "requiredSkills": [
     "Java",

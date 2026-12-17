@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java",
   "company": "Garrigue Santé",
-  "contractType": "FIXED_TERM",
+  "contractTypes": [
+    "FIXED_TERM"
+  ],
   "seniority": "CONFIRMED",
   "requiredSkills": [
     "Java",

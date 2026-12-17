@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java senior",
   "company": "Banque Lémanique Privée",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",
