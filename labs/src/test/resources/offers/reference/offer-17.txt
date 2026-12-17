@@ -1,0 +1,10 @@
+Contract Java Developer — Thamesbridge Insurance (London)
+
+Thamesbridge Insurance, a fictional insurer, needs a contractor to help migrate its policy engine to Spring Boot.
+
+Contract: 6 months, outside IR35.
+Tech: Java, Spring Boot, Oracle, Jenkins. Experience with Camunda would be a bonus.
+Seniority: senior, 8+ years.
+
+Hybrid: 2 days a week in our City office.
+Rate: up to £550 per day.

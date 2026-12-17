@@ -1,0 +1,22 @@
+{
+  "title": "Développeur Java senior",
+  "company": "Mistral Analytics",
+  "contractType": null,
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "ClickHouse",
+    "Kafka"
+  ],
+  "niceToHaveSkills": [
+    "Python"
+  ],
+  "remote": "HYBRID",
+  "location": "Marseille",
+  "salaryMin": 58000,
+  "salaryMax": 66000,
+  "dailyRateMin": 500,
+  "dailyRateMax": 550,
+  "currency": "EUR"
+}
