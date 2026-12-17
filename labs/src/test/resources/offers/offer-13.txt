@@ -1,0 +1,12 @@
+Développeur Java confirmé (H/F) — Estuaire Data, Nantes
+
+Estuaire Data (entreprise fictive) aide les ports à suivre leurs flux de marchandises.
+
+Missions :
+- développement de services Spring Boot ;
+- mise en place de tests automatisés ;
+- participation aux astreintes (une semaine par mois).
+
+Profil : 2 à 4 ans d'expérience en Java, connaissance de Spring Boot et de MongoDB. Des notions d'Elasticsearch sont un plus.
+
+Salaire : 42-48 K€ brut annuel. Télétravail : 1 jour par semaine.

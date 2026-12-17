@@ -1,0 +1,10 @@
+Lead Developer Java — Orbite Santé (100 % remote)
+
+Orbite Santé, start-up fictive de la e-santé, construit une plateforme de téléconsultation.
+
+Vous serez le référent technique de l'équipe backend (4 personnes) : architecture, revues de code, recrutement.
+
+Stack : Java 21, Spring Boot, Spring Modulith, PostgreSQL, RabbitMQ.
+Expérience : 8 ans minimum, dont une expérience de lead.
+
+Salaire : 5 500 € brut mensuel sur 12 mois. Poste en télétravail complet, un séminaire par trimestre à Paris.

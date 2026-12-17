@@ -1,0 +1,10 @@
+Tech Lead Java / Spring — Cobalt Paiements (Paris 9e)
+
+Fintech fictive en forte croissance, Cobalt Paiements traite les paiements de 3 000 commerçants.
+
+Rôle : vous prenez la responsabilité technique d'une équipe de 6 développeurs. Vous animez les choix d'architecture, accompagnez les profils juniors et restez à 50 % dans le code.
+
+Stack : Java 25, Spring Boot, Spring Cloud, Kubernetes, PostgreSQL, Redis.
+Expérience attendue : 10 ans, dont une première expérience de lead.
+
+Salaire : 78 000 € brut annuel fixe. Télétravail : 3 jours sur site, 2 jours à distance.

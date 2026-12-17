@@ -1,0 +1,11 @@
+Développeur Java confirmé — Altitude Aéro Services, Toulouse
+
+Altitude Aéro Services, PME fictive, développe des outils de planification de maintenance pour les compagnies aériennes.
+
+Missions : évolution d'une application Java EE vers Spring Boot, développement d'API, support aux équipes métier.
+
+Profil : 3 à 5 ans d'expérience en Java, connaissance de Spring Boot et d'Oracle. Une sensibilité aux sujets de migration est appréciée.
+
+Organisation : nos équipes travaillent principalement dans nos locaux de Blagnac ; une flexibilité est possible selon les projets et l'accord du manager.
+
+Salaire : 45 à 50 K€.

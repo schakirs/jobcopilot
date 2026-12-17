@@ -1,0 +1,12 @@
+Architecte / Lead développeur Java (H/F) — CDI
+
+Notre client, un grand groupe bancaire français, recherche un Lead développeur Java pour piloter la refonte de ses applications de crédit. Annonce publiée par le cabinet de recrutement fictif Sélecta Talents.
+
+Missions :
+- encadrer techniquement une équipe de 8 développeurs ;
+- définir l'architecture cible (microservices, Spring Boot, Kafka) ;
+- accompagner la migration vers le cloud (OpenShift).
+
+Profil : 12 ans d'expérience, dont 3 en tant que lead technique. Maîtrise de Java, Spring Boot, Kafka et OpenShift.
+
+Localisation : La Défense. Package : 85-95 K€ selon profil. Télétravail : 2 jours par semaine.

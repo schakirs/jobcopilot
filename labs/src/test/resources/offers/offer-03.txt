@@ -1,0 +1,15 @@
+Ingénieur(e) backend Java — Vignoble Numérique, Bordeaux
+
+Vignoble Numérique (société fictive) édite un logiciel de gestion pour les domaines viticoles.
+
+Ce que vous ferez :
+- développer de nouvelles fonctionnalités en Java et Spring Boot ;
+- maintenir les batchs Spring Batch de facturation ;
+- écrire des tests automatisés avec JUnit et Testcontainers.
+
+Ce que nous attendons :
+- expérience confirmée en Java (au moins 5 ans) ;
+- connaissance de Spring Batch et de MySQL ;
+- autonomie et sens du service.
+
+Rémunération selon profil. Poste basé à Bordeaux, deux jours de télétravail possibles.

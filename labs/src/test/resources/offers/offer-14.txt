@@ -1,0 +1,12 @@
+Ingénieur logiciel Java senior — Quantix Énergie, Grenoble
+
+Quantix Énergie (société fictive) conçoit des logiciels de pilotage de réseaux électriques.
+
+Vous rejoindrez l'équipe « temps réel » pour développer des services Java à faible latence.
+
+Compétences requises : Java 21, Spring Boot, programmation concurrente, Kafka.
+Compétences appréciées : Rust, Grafana.
+
+Expérience : 6 ans ou plus.
+
+Rémunération : package de 80 K€, dont 10 % de variable sur objectifs. Télétravail partiel possible.

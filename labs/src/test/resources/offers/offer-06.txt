@@ -1,0 +1,11 @@
+Mission freelance — Développeur Java Spring senior (H/F)
+
+Pour le compte d'un acteur fictif de la grande distribution, Kairos Conseil recherche un développeur Java senior en freelance.
+
+Durée : 6 mois renouvelables, démarrage ASAP.
+Lieu : Lille, 2 jours sur site par semaine.
+
+Environnement technique : Java 17, Spring Boot, Angular, PostgreSQL, GitLab CI.
+Expérience : 8 ans minimum.
+
+TJM : 550 à 600 € selon profil.

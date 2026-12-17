@@ -1,0 +1,12 @@
+Développeur Java junior (H/F) — Ruche Logicielle, Lille
+
+Ruche Logicielle, ESN fictive de 60 personnes, recrute un développeur junior pour son centre de services lillois.
+
+Tu travailleras sur :
+- des applications de gestion en Java et Spring Boot ;
+- des écrans en Thymeleaf ;
+- des requêtes SQL sur PostgreSQL.
+
+Profil : première expérience (stage ou alternance acceptés), bases solides en Java et en SQL. Des notions de Docker sont un plus.
+
+Salaire : 35 à 38 K€ brut annuel. Poste 100 % sur site, au sein de l'équipe.

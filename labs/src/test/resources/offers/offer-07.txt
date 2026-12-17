@@ -1,0 +1,15 @@
+Développeur Java senior — Banque Lémanique Privée, Genève
+
+La Banque Lémanique Privée (établissement fictif) renforce son équipe de développement du portail clients.
+
+Responsabilités :
+- développer des services en Java et Spring Boot ;
+- garantir la sécurité des échanges (OAuth2, Spring Security) ;
+- collaborer avec les équipes conformité.
+
+Profil :
+- 8 ans d'expérience minimum ;
+- excellente maîtrise de Spring Security et de PostgreSQL ;
+- la connaissance du secteur bancaire est un atout.
+
+Salaire annuel brut : CHF 120'000 – 140'000. Présence sur site 4 jours par semaine.
