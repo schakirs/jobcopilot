@@ -180,3 +180,28 @@ selon l'anatomie du module 2 : contexte, règles (celles du jeu de référence, 
 Pas d'exemples en v1 : la v2 en ajoutera pour mesurer leur effet (JC-2.4).
 L'offre arrive dans le message utilisateur, entre balises `<offre>`, et `{{schema}}` est remplacé par le schéma JSON
 généré depuis le record `JobOffer` (JC-2.3).
+
+## JC-2.3 Lab d'extraction : schéma, sortie structurée, validation
+
+```bash
+./mvnw -pl labs test -Pllm -Dtest=OfferExtractionLab
+```
+
+Le lab extrait les 20 offres du jeu de référence avec le prompt v1 et affiche chaque `JobOffer` obtenu,
+le nombre de tentatives et les tokens. La comparaison avec les JSON attendus vient au ticket JC-2.4.
+
+Ce qui se passe pour chaque offre (`extraction.OfferExtractor`) :
+
+1. **Schéma** : `JobOfferSchema` génère le schéma JSON depuis le record (victools jsonschema-generator,
+   la bibliothèque qu'utilise aussi Spring AI). Tous les champs sont obligatoires mais nullables, les listes ne le sont pas,
+   `additionalProperties: false`, et les propriétés gardent l'ordre du record, qui est l'ordre de génération du modèle.
+2. **Prompt** : le schéma remplace `{{schema}}` dans le prompt système ; l'offre part dans le message utilisateur, entre `<offre>`.
+3. **Sortie structurée** : le même schéma va dans le champ `format` d'Ollama, qui contraint le décodage. La forme est garantie,
+   pas le contenu.
+4. **Validation** : `JobOfferValidator` applique Bean Validation (`@NotBlank`, `@Positive`) puis les règles métier
+   (min ≤ max, devise si montant, pas de doublon de contrat).
+5. **Nouvelle tentative bornée** : en cas d'erreur, la réponse fautive et les erreurs (prompt `extract-offer-correction.v1.md`)
+   sont ajoutées à la conversation. Trois appels au maximum, puis un résultat en échec : rien ne boucle.
+
+L'extracteur ne dépend que de l'interface `StructuredChatModel` : `OllamaClient::chat` en est une implémentation,
+et `OfferExtractorTest` la remplace par un faux modèle. C'est le rôle que jouera le `ChatModel` de Spring AI au module 3.

@@ -30,6 +30,16 @@
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
+        <!-- Module 2: JSON schema generated from the JobOffer record, then Bean Validation of the model's answer -->
+        <dependency>
+            <groupId>com.github.victools</groupId>
+            <artifactId>jsonschema-generator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
         <!-- JUnit 5, AssertJ, Spring Test (MockRestServiceServer) and JSONassert -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
