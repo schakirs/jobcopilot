@@ -1,7 +1,7 @@
 {
   "title": "Ingénieur(e) backend Java",
   "company": "Vignoble Numérique",
-  "contractType": null,
+  "contractTypes": [],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

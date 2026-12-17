@@ -1,7 +1,9 @@
 {
   "title": "Contract Java Developer",
   "company": "Thamesbridge Insurance",
-  "contractType": "FREELANCE",
+  "contractTypes": [
+    "FREELANCE"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

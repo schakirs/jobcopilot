@@ -1,7 +1,9 @@
 {
   "title": "Tech Lead Java / Spring",
   "company": "Cobalt Paiements",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "LEAD",
   "requiredSkills": [
     "Java",

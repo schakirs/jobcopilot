@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java / Spring Boot senior",
   "company": "Atelier Numérique du Rhône",
-  "contractType": "FREELANCE",
+  "contractTypes": [
+    "FREELANCE"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

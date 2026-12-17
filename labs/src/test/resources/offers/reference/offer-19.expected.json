@@ -1,7 +1,9 @@
 {
   "title": "Architecte Java",
   "company": null,
-  "contractType": "FREELANCE",
+  "contractTypes": [
+    "FREELANCE"
+  ],
   "seniority": "LEAD",
   "requiredSkills": [
     "Java",

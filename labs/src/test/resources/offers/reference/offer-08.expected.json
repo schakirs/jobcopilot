@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java junior",
   "company": "Ruche Logicielle",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "JUNIOR",
   "requiredSkills": [
     "Java",

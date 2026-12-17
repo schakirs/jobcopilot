@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java senior",
   "company": "Lumen Assurances",
-  "contractType": "PERMANENT",
+  "contractTypes": [
+    "PERMANENT"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",

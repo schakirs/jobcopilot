@@ -1,7 +1,9 @@
 {
   "title": "Développeur Java Spring senior",
   "company": null,
-  "contractType": "FREELANCE",
+  "contractTypes": [
+    "FREELANCE"
+  ],
   "seniority": "SENIOR",
   "requiredSkills": [
     "Java",
