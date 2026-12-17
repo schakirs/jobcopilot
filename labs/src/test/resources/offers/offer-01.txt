@@ -1,0 +1,15 @@
+Développeur Java senior (H/F) — Lumen Assurances, Lyon
+
+Lumen Assurances, mutuelle fictive de 400 salariés, modernise son système de gestion des contrats.
+
+Vos missions :
+- concevoir et développer des API REST en Java 21 et Spring Boot ;
+- faire évoluer le modèle de données PostgreSQL ;
+- participer aux revues de code et à l'amélioration continue.
+
+Votre profil :
+- 6 ans d'expérience minimum en développement Java ;
+- maîtrise de Spring Boot, Hibernate et PostgreSQL ;
+- une première expérience avec Kafka serait un plus.
+
+Conditions : CDI, 55-65 K€ brut annuel selon expérience, 2 jours de télétravail par semaine.

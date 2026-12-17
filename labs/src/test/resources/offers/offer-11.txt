@@ -1,0 +1,9 @@
+Développeur Java Spring Boot (H/F) — Piston Mobilité, Strasbourg
+
+Piston Mobilité (société fictive) développe une application de réservation de véhicules partagés.
+
+Environnement technique : Java, Spring Boot, PostgreSQL et Docker sont indispensables ; la connaissance de Kotlin, de GraphQL ou de Kubernetes serait appréciée, ainsi qu'une expérience sur AWS.
+
+Profil : 4 ans d'expérience en développement backend.
+
+Rémunération : 48-55 K€. Télétravail : hybride, 3 jours par semaine à la maison.

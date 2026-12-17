@@ -1,0 +1,11 @@
+Senior Java Developer (H/F) — Calanque Software, Marseille
+
+Calanque Software (fictive) est éditeur d'un ERP pour le transport maritime. Nous cherchons un Senior Java Developer pour renforcer notre core team.
+
+Tes missions : build de nouvelles features en Java et Spring Boot, refactoring du legacy, mise en place du monitoring avec Prometheus.
+
+Must have : 10 ans d'XP en Java, Spring Boot, PostgreSQL.
+Nice to have : Quarkus.
+
+Présence sur site obligatoire 5 jours sur 5 (équipe soudée, open space vue mer).
+Salaire : 60 K€ à 70 K€.

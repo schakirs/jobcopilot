@@ -1,0 +1,17 @@
+Rejoignez l'aventure Breizh Énergies Vertes !
+
+Fondée en 2015, Breizh Énergies Vertes (entreprise fictive) accompagne les collectivités bretonnes dans leur transition énergétique. Nous sommes aujourd'hui 120 collaborateurs passionnés, répartis entre Rennes, Brest et Lorient. Nos valeurs : engagement, bienveillance et innovation. Nous avons été élus « entreprise où il fait bon travailler » deux années de suite et nous organisons chaque été un séminaire au bord de la mer.
+
+Notre plateforme collecte chaque jour des millions de mesures issues de compteurs connectés. Pour l'accompagner, nous recherchons un développeur Java senior.
+
+Au quotidien, vous :
+- développerez des microservices Java et Spring Boot ;
+- optimiserez l'ingestion de données temporelles dans TimescaleDB ;
+- contribuerez à nos pipelines Kafka ;
+- participerez aux rituels agiles de l'équipe.
+
+Vous avez au moins 5 ans d'expérience en Java, vous connaissez Spring Boot et Kafka. Une expérience des bases de données temporelles serait appréciée.
+
+Nos avantages : tickets restaurant, prime vélo, 12 RTT, comité d'entreprise, salle de sport, café bio à volonté.
+
+Poste basé à Rennes. Télétravail jusqu'à 2 jours par semaine. Rémunération : jusqu'à 60 K€ brut annuel.

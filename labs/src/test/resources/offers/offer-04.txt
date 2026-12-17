@@ -1,0 +1,15 @@
+Senior Backend Engineer (Java) — Northwind Logistics, Amsterdam
+
+Northwind Logistics is a fictional scale-up building route optimisation software for European carriers.
+
+What you will do:
+- design and build event-driven services in Java and Spring Boot;
+- own the reliability of your services in production (on-call rotation);
+- mentor mid-level engineers through code reviews and pairing.
+
+What we are looking for:
+- 7+ years of professional experience with Java;
+- strong knowledge of Spring Boot, Kafka and PostgreSQL;
+- experience with AWS is a plus, Terraform is nice to have.
+
+We offer: €70,000 – €85,000 gross per year, fully remote within the EU, annual team offsite.
