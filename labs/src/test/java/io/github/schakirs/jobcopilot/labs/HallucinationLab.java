@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 class HallucinationLab {
 
     private final OllamaClient ollama = new OllamaClient(OllamaConfig.fromEnv());
-    private final String offerWithoutSalary = LabResources.read("offres/offre-sans-salaire-fr.txt");
+    private final String offerWithoutSalary = LabResources.read("offers/samples/offre-sans-salaire-fr.txt");
 
     @Test
     void an_explicit_way_out_reduces_invented_answers() {
