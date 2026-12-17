@@ -11,6 +11,7 @@ import java.util.List;
 public record JobOffer(
         String title,
         String company,
+        ContractType contractType,
         Seniority seniority,
         List<String> requiredSkills,
         List<String> niceToHaveSkills,
