@@ -30,9 +30,9 @@ class ReferenceDatasetTest {
     @ParameterizedTest
     @MethodSource("offerIds")
     void each_offer_has_a_complete_expected_extraction(String id) {
-        assertThat(LabResources.read("offers/" + id + ".txt")).isNotBlank();
+        assertThat(LabResources.read("offers/reference/" + id + ".txt")).isNotBlank();
 
-        JobOffer expected = mapper.readValue(LabResources.read("offers/" + id + ".expected.json"), JobOffer.class);
+        JobOffer expected = mapper.readValue(LabResources.read("offers/reference/" + id + ".expected.json"), JobOffer.class);
 
         assertThat(expected.title()).as("%s: title not annotated yet", id).isNotBlank();
         assertThat(expected.requiredSkills()).as("%s: requiredSkills", id).isNotNull();

@@ -99,7 +99,7 @@ le JSON envoyé et rejoue une réponse enregistrée.
 
 ## JC-1.2 `TokenUsageLab` : le même texte en français et en anglais
 
-La même offre fictive (`src/test/resources/offres/`), en français puis en anglais, avec la même consigne
+La même offre fictive (`src/test/resources/offers/samples/`), en français puis en anglais, avec la même consigne
 (`prompts/resume-offre.v1.md`). Le lab affiche pour chaque langue les tokens d'entrée et de sortie,
 le nombre de caractères par token, le débit, puis le ratio FR / EN et le coût de 100 offres par jour sur Claude Sonnet 5.5.
 
@@ -169,6 +169,6 @@ Les vrais compteurs de tokens viendront des mesures de JC-1.2.
 ## JC-2.1 Jeu de référence pour l'extraction d'offres
 
 15 offres fictives et leur extraction attendue, annotée à la main, dans
-[`src/test/resources/offers/`](src/test/resources/offers/README.md), avec les règles d'annotation.
+[`src/test/resources/offers/reference/`](src/test/resources/offers/reference/README.md), avec les règles d'annotation.
 Le type cible est le record `extraction.JobOffer`. `ReferenceDatasetTest` (dans la CI, sans LLM)
 vérifie que chaque JSON attendu est complet et correspond exactement au record.

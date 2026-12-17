@@ -26,7 +26,7 @@ class TemperatureLab {
     private final OllamaClient ollama = new OllamaClient(OllamaConfig.fromEnv());
     private final List<Message> messages = List.of(
             Message.system(LabResources.read("prompts/resume-offre.v1.md")),
-            Message.user(LabResources.read("offres/offre-fr.txt")));
+            Message.user(LabResources.read("offers/samples/offre-fr.txt")));
 
     @Test
     void temperature_changes_how_much_the_answers_vary() {

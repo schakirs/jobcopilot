@@ -25,8 +25,8 @@ class TokenUsageLab {
 
     @Test
     void french_and_english_offers_do_not_cost_the_same_number_of_tokens() {
-        String offerFr = LabResources.read("offres/offre-fr.txt");
-        String offerEn = LabResources.read("offres/offre-en.txt");
+        String offerFr = LabResources.read("offers/samples/offre-fr.txt");
+        String offerEn = LabResources.read("offers/samples/offre-en.txt");
 
         ChatResult fr = summarise(offerFr);
         ChatResult en = summarise(offerEn);
