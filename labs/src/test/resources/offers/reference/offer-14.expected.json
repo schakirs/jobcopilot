@@ -1,12 +1,19 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Ingénieur logiciel Java senior",
+  "company": "Quantix Énergie",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Kafka"
+  ],
+  "niceToHaveSkills": [
+    "Rust",
+    "Grafana"
+  ],
+  "remote": "HYBRID",
+  "location": "Grenoble",
+  "salaryMin": 80000,
+  "salaryMax": 80000,
+  "currency": "EUR"
 }

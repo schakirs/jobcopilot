@@ -1,12 +1,18 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Développeur Java confirmé",
+  "company": "Estuaire Data",
+  "seniority": "CONFIRMED",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "MongoDB"
+  ],
+  "niceToHaveSkills": [
+    "Elasticsearch"
+  ],
+  "remote": "HYBRID",
+  "location": "Nantes",
+  "salaryMin": 42000,
+  "salaryMax": 48000,
+  "currency": "EUR"
 }

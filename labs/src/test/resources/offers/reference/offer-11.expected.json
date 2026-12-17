@@ -1,12 +1,22 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Développeur Java Spring Boot",
+  "company": "Piston Mobilité",
+  "seniority": "CONFIRMED",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "niceToHaveSkills": [
+    "Kotlin",
+    "GraphQL",
+    "Kubernetes",
+    "AWS"
+  ],
+  "remote": "HYBRID",
+  "location": "Strasbourg",
+  "salaryMin": 48000,
+  "salaryMax": 55000,
+  "currency": "EUR"
 }
