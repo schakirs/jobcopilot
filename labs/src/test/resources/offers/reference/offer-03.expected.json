@@ -1,11 +1,18 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Ingénieur(e) backend Java",
+  "company": "Vignoble Numérique",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Spring Batch",
+    "JUnit",
+    "Testcontainers",
+    "MySQL"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
+  "remote": "HYBRID",
+  "location": "Bordeaux",
   "salaryMin": null,
   "salaryMax": null,
   "currency": null

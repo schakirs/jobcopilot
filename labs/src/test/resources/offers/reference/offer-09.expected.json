@@ -1,12 +1,17 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Développeur Java senior",
+  "company": "Breizh Énergies Vertes",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "TimescaleDB",
+    "Kafka"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
+  "remote": "HYBRID",
+  "location": "Rennes",
   "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "salaryMax": 60000,
+  "currency": "EUR"
 }

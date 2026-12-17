@@ -1,12 +1,20 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Développeur Java junior",
+  "company": "Ruche Logicielle",
+  "seniority": "JUNIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Thymeleaf",
+    "SQL",
+    "PostgreSQL"
+  ],
+  "niceToHaveSkills": [
+    "Docker"
+  ],
+  "remote": "ON_SITE",
+  "location": "Lille",
+  "salaryMin": 35000,
+  "salaryMax": 38000,
+  "currency": "EUR"
 }

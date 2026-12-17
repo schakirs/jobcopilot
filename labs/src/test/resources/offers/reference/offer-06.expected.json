@@ -1,11 +1,17 @@
 {
-  "title": null,
+  "title": "Développeur Java Spring senior",
   "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "PostgreSQL",
+    "GitLab CI"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
+  "remote": "HYBRID",
+  "location": "Lille",
   "salaryMin": null,
   "salaryMax": null,
   "currency": null

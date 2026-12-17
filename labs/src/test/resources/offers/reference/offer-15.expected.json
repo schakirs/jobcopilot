@@ -1,12 +1,19 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Senior Java Developer",
+  "company": "Calanque Software",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Prometheus"
+  ],
+  "niceToHaveSkills": [
+    "Quarkus"
+  ],
+  "remote": "ON_SITE",
+  "location": "Marseille",
+  "salaryMin": 60000,
+  "salaryMax": 70000,
+  "currency": "EUR"
 }

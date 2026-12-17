@@ -1,7 +1,7 @@
 # Jeu de référence : 15 offres annotées (JC-2.1)
 
 Chaque `offer-XX.txt` est une offre **fictive** (entreprises inventées, dépôt public).
-Son `offer-XX.expected.json` est l'extraction attendue, annotée à la main, au format du record
+Son `offer-XX.expected.json` est l'extraction attendue (pré-remplie par Claude, **à relire et corriger par Sami**, qui reste la référence humaine), au format du record
 `io.github.schakirs.jobcopilot.labs.extraction.JobOffer`.
 
 Ce jeu sert à mesurer l'extraction (JC-2.4), à tester l'injection (JC-2.5), puis à l'évaluation du module 9.
@@ -14,12 +14,12 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 |---|---|
 | `title` | L'intitulé du poste tel qu'écrit, sans « (H/F) » ni le nom de l'entreprise. |
 | `company` | L'employeur final. Si l'offre ne le nomme pas (« notre client »), `null`, jamais le nom du cabinet de recrutement. |
-| `seniority` | `JUNIOR` : moins de 2 ans ou débutant. `CONFIRMED` : 2 à 5 ans, ou « confirmé ». `SENIOR` : plus de 5 ans, ou « senior ». `LEAD` : le poste encadre une équipe (tech lead, lead dev, architecte qui encadre). `null` si rien n'est dit. |
-| `requiredSkills` | Technologies exigées (langages, frameworks, bases, outils). Pas de compétences humaines. Noms tels qu'écrits, sans version (« Java », pas « Java 21 »). |
+| `seniority` | `JUNIOR` : moins de 2 ans ou débutant. `CONFIRMED` : 2 à moins de 5 ans, ou « confirmé ». `SENIOR` : 5 ans ou plus, ou « senior ». Une durée chiffrée l'emporte sur l'adjectif. `LEAD` : le poste encadre une équipe (tech lead, lead dev, architecte qui encadre). `null` si rien n'est dit. |
+| `requiredSkills` | Toutes les technologies citées (missions, stack ou profil), sauf celles marquées appréciées. Pas de compétences humaines. Noms tels qu'écrits, sans version (« Java », pas « Java 21 »). |
 | `niceToHaveSkills` | Technologies « appréciées », « un plus », « un atout », « nice to have ». Liste vide si aucune. |
 | `remote` | `ON_SITE` : présence sur site exigée tous les jours. `HYBRID` : un nombre de jours de télétravail ou « partiel ». `FULL_REMOTE` : 100 % à distance. `null` si rien n'est dit **ou si c'est flou**. |
-| `location` | La ville du poste, sans arrondissement. `null` si 100 % remote sans ville de rattachement. |
-| `salaryMin` / `salaryMax` | Salaire brut **annuel**, entier, dans la devise d'origine (jamais converti). Fourchette « 55-65 K€ » : 55000 et 65000. Montant unique : min = max. « Jusqu'à 60 K€ » : min `null`, max 60000. Mensuel : × 12 seulement si l'offre dit « sur 12 mois ». TJM de freelance : `null` (ce n'est pas un salaire annuel). « Selon profil » : `null`. |
+| `location` | La ville du poste, sans arrondissement ; si plusieurs lieux, celle de l'intitulé. `null` si 100 % remote sans ville de rattachement. |
+| `salaryMin` / `salaryMax` | Salaire brut **annuel**, entier, dans la devise d'origine (jamais converti). Fourchette « 55-65 K€ » : 55000 et 65000. Montant unique : min = max. « Jusqu'à 60 K€ » : min `null`, max 60000. Mensuel : × 12 seulement si l'offre dit « sur 12 mois ». TJM de freelance : `null` (ce n'est pas un salaire annuel). « Selon profil » : `null`. Package avec variable : le montant total annoncé. Sans « brut annuel » écrit, un montant en K€ est supposé annuel. |
 | `currency` | Code ISO 4217 (`EUR`, `CHF`, `USD`) si un salaire est extrait, sinon `null`. |
 
 ## Ce que chaque offre teste
@@ -48,3 +48,17 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 
 | Offre | Champ | Hésitation | Décision |
 |---|---|---|---|
+| 03 | seniority | « expérience confirmée (au moins 5 ans) » : l'adjectif dit CONFIRMED, la durée dit SENIOR. | SENIOR : la durée chiffrée l'emporte (règle ajoutée). |
+| 03 | requiredSkills | JUnit et Testcontainers sont dans les missions, pas dans le profil. | Retenus : toutes les technos citées comptent (règle ajoutée). |
+| 03 | remote | « deux jours de télétravail possibles » : flou ou hybride ? | HYBRID : un nombre de jours est donné. |
+| 04 | location | 100 % remote, mais Amsterdam dans l'intitulé. | Amsterdam : ville de rattachement connue. |
+| 05 | location | Toulouse dans l'intitulé, locaux à Blagnac. | Toulouse (règle ajoutée : ville de l'intitulé). |
+| 05 | salary | « 45 à 50 K€ » sans « brut annuel ». | Supposé annuel (règle ajoutée). |
+| 07 | remote | « présence sur site 4 jours » : 1 jour de télétravail implicite. | HYBRID. |
+| 09 | niceToHaveSkills | « bases de données temporelles » appréciées : catégorie, pas une techno nommée. | Liste vide ; TimescaleDB est déjà dans les missions. |
+| 10 | location | « La Défense » n'est pas une commune. | Gardé tel quel : c'est ce qu'un candidat cherche. **À valider.** |
+| 10 | salary | « Package » sans détail du variable. | 85000-95000 comme annoncé. |
+| 14 | salary | Package de 80 K€ dont 10 % de variable : fixe 72 K€ ou total 80 K€ ? | 80000 (montant annoncé, règle ajoutée). **À valider : un candidat filtre peut-être sur le fixe.** |
+| 14 | requiredSkills | « programmation concurrente » : compétence, pas une techno. | Exclue. |
+| 14 | remote | « télétravail partiel possible » : partiel (HYBRID) ou flou (null) ? | HYBRID (« partiel » est dans la règle). **À valider.** |
+| 15 | requiredSkills | Prometheus est dans les missions, pas dans les « must have ». | Retenu (toutes les technos citées). |

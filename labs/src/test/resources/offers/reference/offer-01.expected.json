@@ -1,12 +1,19 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
-  "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "title": "Développeur Java senior",
+  "company": "Lumen Assurances",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Hibernate"
+  ],
+  "niceToHaveSkills": [
+    "Kafka"
+  ],
+  "remote": "HYBRID",
+  "location": "Lyon",
+  "salaryMin": 55000,
+  "salaryMax": 65000,
+  "currency": "EUR"
 }

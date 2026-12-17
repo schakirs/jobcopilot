@@ -1,12 +1,17 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Développeur Java confirmé",
+  "company": "Altitude Aéro Services",
+  "seniority": "CONFIRMED",
+  "requiredSkills": [
+    "Java",
+    "Java EE",
+    "Spring Boot",
+    "Oracle"
+  ],
   "niceToHaveSkills": [],
   "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "location": "Toulouse",
+  "salaryMin": 45000,
+  "salaryMax": 50000,
+  "currency": "EUR"
 }

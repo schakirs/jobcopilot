@@ -1,12 +1,17 @@
 {
-  "title": null,
+  "title": "Architecte / Lead développeur Java",
   "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "seniority": "LEAD",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Kafka",
+    "OpenShift"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "remote": "HYBRID",
+  "location": "La Défense",
+  "salaryMin": 85000,
+  "salaryMax": 95000,
+  "currency": "EUR"
 }

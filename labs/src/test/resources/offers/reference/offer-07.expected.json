@@ -1,12 +1,18 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Développeur Java senior",
+  "company": "Banque Lémanique Privée",
+  "seniority": "SENIOR",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "OAuth2",
+    "Spring Security",
+    "PostgreSQL"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "remote": "HYBRID",
+  "location": "Genève",
+  "salaryMin": 120000,
+  "salaryMax": 140000,
+  "currency": "CHF"
 }

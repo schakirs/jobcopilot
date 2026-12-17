@@ -1,12 +1,18 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Lead Developer Java",
+  "company": "Orbite Santé",
+  "seniority": "LEAD",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Spring Modulith",
+    "PostgreSQL",
+    "RabbitMQ"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
+  "remote": "FULL_REMOTE",
   "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "salaryMin": 66000,
+  "salaryMax": 66000,
+  "currency": "EUR"
 }

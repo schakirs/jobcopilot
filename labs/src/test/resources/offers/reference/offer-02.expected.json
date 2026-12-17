@@ -1,12 +1,19 @@
 {
-  "title": null,
-  "company": null,
-  "seniority": null,
-  "requiredSkills": [],
+  "title": "Tech Lead Java / Spring",
+  "company": "Cobalt Paiements",
+  "seniority": "LEAD",
+  "requiredSkills": [
+    "Java",
+    "Spring Boot",
+    "Spring Cloud",
+    "Kubernetes",
+    "PostgreSQL",
+    "Redis"
+  ],
   "niceToHaveSkills": [],
-  "remote": null,
-  "location": null,
-  "salaryMin": null,
-  "salaryMax": null,
-  "currency": null
+  "remote": "HYBRID",
+  "location": "Paris",
+  "salaryMin": 78000,
+  "salaryMax": 78000,
+  "currency": "EUR"
 }
