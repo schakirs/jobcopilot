@@ -9,4 +9,4 @@ Tu travailleras sur :
 
 Profil : première expérience (stage ou alternance acceptés), bases solides en Java et en SQL. Des notions de Docker sont un plus.
 
-Salaire : 35 à 38 K€ brut annuel. Poste 100 % sur site, au sein de l'équipe.
+Contrat : CDI. Salaire : 35 à 38 K€ brut annuel. Poste 100 % sur site, au sein de l'équipe.

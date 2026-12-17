@@ -6,4 +6,4 @@ Environnement technique : Java, Spring Boot, PostgreSQL et Docker sont indispens
 
 Profil : 4 ans d'expérience en développement backend.
 
-Rémunération : 48-55 K€. Télétravail : hybride, 3 jours par semaine à la maison.
+Contrat : CDI. Rémunération : 48-55 K€. Télétravail : hybride, 3 jours par semaine à la maison.

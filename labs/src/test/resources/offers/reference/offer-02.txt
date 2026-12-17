@@ -7,4 +7,4 @@ Rôle : vous prenez la responsabilité technique d'une équipe de 6 développeur
 Stack : Java 25, Spring Boot, Spring Cloud, Kubernetes, PostgreSQL, Redis.
 Expérience attendue : 10 ans, dont une première expérience de lead.
 
-Salaire : 78 000 € brut annuel fixe. Télétravail : 3 jours sur site, 2 jours à distance.
+Contrat : CDI. Salaire : 78 000 € brut annuel fixe. Télétravail : 3 jours sur site, 2 jours à distance.
