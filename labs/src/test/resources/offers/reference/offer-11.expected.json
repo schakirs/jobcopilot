@@ -19,5 +19,7 @@
   "location": "Strasbourg",
   "salaryMin": 48000,
   "salaryMax": 55000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

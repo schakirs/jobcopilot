@@ -16,5 +16,7 @@
   "location": "Bordeaux",
   "salaryMin": null,
   "salaryMax": null,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": null
 }

@@ -16,5 +16,7 @@
   "location": "Paris",
   "salaryMin": 78000,
   "salaryMax": 78000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

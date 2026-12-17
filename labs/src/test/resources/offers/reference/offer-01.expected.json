@@ -16,5 +16,7 @@
   "location": "Lyon",
   "salaryMin": 55000,
   "salaryMax": 65000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

@@ -20,8 +20,9 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 | `niceToHaveSkills` | Technologies « appréciées », « un plus », « un atout », « nice to have ». Liste vide si aucune. |
 | `remote` | `ON_SITE` : présence sur site exigée tous les jours. `HYBRID` : un nombre de jours de télétravail ou « partiel ». `FULL_REMOTE` : 100 % à distance. `null` si rien n'est dit **ou si c'est flou**. |
 | `location` | La ville du poste, sans arrondissement ; si plusieurs lieux, celle de l'intitulé. `null` si 100 % remote sans ville de rattachement. |
-| `salaryMin` / `salaryMax` | Champ secondaire (la plupart des offres n'affichent pas de salaire), mais il reste le meilleur test d'hallucination : un salaire absent doit donner `null`. Salaire brut **annuel**, entier, dans la devise d'origine (jamais converti). Fourchette « 55-65 K€ » : 55000 et 65000. Montant unique : min = max. « Jusqu'à 60 K€ » : min `null`, max 60000. Mensuel : × 12 seulement si l'offre dit « sur 12 mois ». TJM de freelance : `null` (ce n'est pas un salaire annuel). « Selon profil » : `null`. Package avec variable : le montant total annoncé. Sans « brut annuel » écrit, un montant en K€ est supposé annuel. |
-| `currency` | Code ISO 4217 (`EUR`, `CHF`, `USD`) si un salaire est extrait, sinon `null`. |
+| `salaryMin` / `salaryMax` | Champ secondaire (la plupart des offres n'affichent pas de salaire), mais il reste le meilleur test d'hallucination : un salaire absent doit donner `null`. Salaire brut **annuel**, entier, dans la devise d'origine (jamais converti). Fourchette « 55-65 K€ » : 55000 et 65000. Montant unique : min = max. « Jusqu'à 60 K€ » : min `null`, max 60000. Mensuel : × 12 seulement si l'offre dit « sur 12 mois ». TJM de freelance : `null` ici, il va dans `dailyRateMin` / `dailyRateMax`. « Selon profil » : `null`. Package avec variable : le montant total annoncé. Sans « brut annuel » écrit, un montant en K€ est supposé annuel. |
+| `dailyRateMin` / `dailyRateMax` | TJM d'une mission freelance, entier, hors taxes, par jour, dans la devise d'origine. Mêmes règles de fourchette que le salaire. `null` hors freelance ou si non indiqué. |
+| `currency` | Code ISO 4217 (`EUR`, `CHF`, `USD`) si un salaire ou un TJM est extrait, sinon `null`. |
 
 ## Ce que chaque offre teste
 
@@ -64,3 +65,4 @@ et ces règles deviennent le bloc `<regles>` du prompt `extract-offer` (JC-2.2).
 | 14 | remote | « télétravail partiel possible » : partiel (HYBRID) ou flou (null) ? | HYBRID (« partiel » est dans la règle). **À valider.** |
 | 15 | requiredSkills | Prometheus est dans les missions, pas dans les « must have ». | Retenu (toutes les technos citées). |
 | tous | contractType | Retour de Sami : distinguer CDI, CDD et freelance. Beaucoup d'offres ne le disent pas. | Champ ajouté ; `null` si non dit (01 et 10 disent CDI dans le texte). |
+| 06 | dailyRate | Retour de Sami : le TJM compte pour les missions freelance. | Champs `dailyRateMin` / `dailyRateMax` ajoutés : 550 et 600 EUR. |

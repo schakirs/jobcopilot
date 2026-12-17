@@ -15,5 +15,7 @@
   "location": null,
   "salaryMin": 66000,
   "salaryMax": 66000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

@@ -16,5 +16,7 @@
   "location": "Grenoble",
   "salaryMin": 80000,
   "salaryMax": 80000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }
