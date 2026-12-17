@@ -172,3 +172,11 @@ Les vrais compteurs de tokens viendront des mesures de JC-1.2.
 [`src/test/resources/offers/reference/`](src/test/resources/offers/reference/README.md), avec les règles d'annotation.
 Le type cible est le record `extraction.JobOffer`. `ReferenceDatasetTest` (dans la CI, sans LLM)
 vérifie que chaque JSON attendu est complet (devise si montant, min ≤ max) et correspond exactement au record.
+
+## JC-2.2 Prompt d'extraction v1
+
+[`prompts/extract-offer.v1.md`](src/test/resources/prompts/extract-offer.v1.md) est le message système, construit
+selon l'anatomie du module 2 : contexte, règles (celles du jeu de référence, avec leur raison), rappels, format.
+Pas d'exemples en v1 : la v2 en ajoutera pour mesurer leur effet (JC-2.4).
+L'offre arrive dans le message utilisateur, entre balises `<offre>`, et `{{schema}}` est remplacé par le schéma JSON
+généré depuis le record `JobOffer` (JC-2.3).
