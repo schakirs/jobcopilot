@@ -14,5 +14,7 @@
   "location": "Rennes",
   "salaryMin": null,
   "salaryMax": 60000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

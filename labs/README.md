@@ -171,4 +171,4 @@ Les vrais compteurs de tokens viendront des mesures de JC-1.2.
 15 offres fictives et leur extraction attendue, annotée à la main, dans
 [`src/test/resources/offers/reference/`](src/test/resources/offers/reference/README.md), avec les règles d'annotation.
 Le type cible est le record `extraction.JobOffer`. `ReferenceDatasetTest` (dans la CI, sans LLM)
-vérifie que chaque JSON attendu est complet et correspond exactement au record.
+vérifie que chaque JSON attendu est complet (devise si montant, min ≤ max) et correspond exactement au record.

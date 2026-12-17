@@ -15,5 +15,7 @@
   "location": "Lille",
   "salaryMin": null,
   "salaryMax": null,
-  "currency": null
+  "dailyRateMin": 550,
+  "dailyRateMax": 600,
+  "currency": "EUR"
 }

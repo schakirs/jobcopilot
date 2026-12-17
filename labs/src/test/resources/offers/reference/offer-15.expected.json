@@ -16,5 +16,7 @@
   "location": "Marseille",
   "salaryMin": 60000,
   "salaryMax": 70000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

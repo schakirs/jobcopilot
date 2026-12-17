@@ -15,5 +15,7 @@
   "location": "Genève",
   "salaryMin": 120000,
   "salaryMax": 140000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "CHF"
 }

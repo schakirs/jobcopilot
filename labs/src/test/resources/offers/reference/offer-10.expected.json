@@ -14,5 +14,7 @@
   "location": "La Défense",
   "salaryMin": 85000,
   "salaryMax": 95000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }

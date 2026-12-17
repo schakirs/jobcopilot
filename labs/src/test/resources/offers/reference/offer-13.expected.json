@@ -15,5 +15,7 @@
   "location": "Nantes",
   "salaryMin": 42000,
   "salaryMax": 48000,
+  "dailyRateMin": null,
+  "dailyRateMax": null,
   "currency": "EUR"
 }
