@@ -205,3 +205,50 @@ Ce qui se passe pour chaque offre (`extraction.OfferExtractor`) :
 
 L'extracteur ne dépend que de l'interface `StructuredChatModel` : `OllamaClient::chat` en est une implémentation,
 et `OfferExtractorTest` la remplace par un faux modèle. C'est le rôle que jouera le `ChatModel` de Spring AI au module 3.
+
+## JC-2.4 Mesurer l'extraction, puis ajouter des exemples (v2)
+
+```bash
+./mvnw -pl labs test -Pllm -Dtest=OfferExtractionLab -Dprompt=extract-offer.v2   # environ 30 min sur CPU
+./mvnw -pl labs test -Dtest=ScoreReportTest                                       # sans LLM, quelques secondes
+```
+
+Le lab enregistre chaque run dans `results/<modèle>/<prompt>.json` (versionné). `ScoreReportTest` compare ces runs au jeu
+de référence, sans rappeler le modèle, et imprime le tableau ci-dessous et la liste des écarts. Il tourne aussi en CI.
+
+Règles de comparaison (`ExtractionScorer`) : textes égaux sans tenir compte de la casse ni des espaces autour, listes
+comparées comme des ensembles. Le score principal laisse de côté les montants, absents de la plupart des offres : ils restent
+affichés comme test d'hallucination.
+
+La v2 ajoute 3 exemples au prompt, écrits hors du jeu de référence (`PromptExamplesTest` le vérifie, ainsi que leur validité) :
+s'ils en venaient, le modèle aurait la réponse sous les yeux et le score serait gonflé.
+
+### Résultats avec `llama3.1:8b` (CPU, temperature 0)
+
+| Champ | extract-offer.v1 |
+|---|---|
+| title | 18/20 |
+| company | 20/20 |
+| contractTypes | 17/20 |
+| seniority | 18/20 |
+| requiredSkills | 14/20 |
+| niceToHaveSkills | 17/20 |
+| remote | 19/20 |
+| location | 18/20 |
+| salaryMin (montant) | 16/20 |
+| salaryMax (montant) | 17/20 |
+| dailyRateMin (montant) | 19/20 |
+| dailyRateMax (montant) | 20/20 |
+| currency (montant) | 20/20 |
+| **Score principal (hors montants)** | **88 %** |
+| Offres parfaites, hors montants | 7/20 |
+| Offres parfaites, tous champs | 4/20 |
+| Appels au modèle | 20 |
+| Tokens en entrée | 33 131 |
+
+Lecture de la v1 : la forme est parfaite (20 JSON valides du premier coup, grâce au décodage contraint), le fond non.
+Les erreurs sont surtout des règles ignorées (version dans « Java 21 », compétences non techniques, arrondissement) et
+deux erreurs systématiques sur les montants : le TJM recopié en salaire (offres 06 et 16) et « jusqu'à » lu comme une
+fourchette fermée (09 et 17). Sur 20 offres, une offre vaut 5 points par champ : un écart d'une offre n'est pas un signal.
+
+Colonne v2 : à compléter après le run.
