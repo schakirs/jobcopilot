@@ -225,30 +225,48 @@ s'ils en venaient, le modèle aurait la réponse sous les yeux et le score serai
 
 ### Résultats avec `llama3.1:8b` (CPU, temperature 0)
 
-| Champ | extract-offer.v1 |
-|---|---|
-| title | 18/20 |
-| company | 20/20 |
-| contractTypes | 17/20 |
-| seniority | 18/20 |
-| requiredSkills | 14/20 |
-| niceToHaveSkills | 17/20 |
-| remote | 19/20 |
-| location | 18/20 |
-| salaryMin (montant) | 16/20 |
-| salaryMax (montant) | 17/20 |
-| dailyRateMin (montant) | 19/20 |
-| dailyRateMax (montant) | 20/20 |
-| currency (montant) | 20/20 |
-| **Score principal (hors montants)** | **88 %** |
-| Offres parfaites, hors montants | 7/20 |
-| Offres parfaites, tous champs | 4/20 |
-| Appels au modèle | 20 |
-| Tokens en entrée | 33 131 |
+| Champ | extract-offer.v1 | extract-offer.v2 |
+|---|---|---|
+| title | 18/20 | 18/20 |
+| company | 20/20 | 20/20 |
+| contractTypes | 17/20 | 20/20 |
+| seniority | 18/20 | 16/20 |
+| requiredSkills | 14/20 | 14/20 |
+| niceToHaveSkills | 17/20 | 16/20 |
+| remote | 19/20 | 20/20 |
+| location | 18/20 | 19/20 |
+| salaryMin (montant) | 16/20 | 18/20 |
+| salaryMax (montant) | 17/20 | 19/20 |
+| dailyRateMin (montant) | 19/20 | 19/20 |
+| dailyRateMax (montant) | 20/20 | 20/20 |
+| currency (montant) | 20/20 | 20/20 |
+| **Score principal (hors montants)** | **88 %** | **89 %** |
+| Offres parfaites, hors montants | 7/20 | 8/20 |
+| Offres parfaites, tous champs | 4/20 | 7/20 |
+| Appels au modèle | 20 | 20 |
+| Tokens en entrée | 33 131 | 48 191 |
 
 Lecture de la v1 : la forme est parfaite (20 JSON valides du premier coup, grâce au décodage contraint), le fond non.
 Les erreurs sont surtout des règles ignorées (version dans « Java 21 », compétences non techniques, arrondissement) et
 deux erreurs systématiques sur les montants : le TJM recopié en salaire (offres 06 et 16) et « jusqu'à » lu comme une
 fourchette fermée (09 et 17). Sur 20 offres, une offre vaut 5 points par champ : un écart d'une offre n'est pas un signal.
 
-Colonne v2 : à compléter après le run.
+Lecture de la v2 (3 exemples) :
+
+- **Le score principal ne bouge presque pas (88 % → 89 %), mais il cache une redistribution.** Gagné : la version
+  retirée de « Java 21 », « programmation concurrente » écartée, l'arrondissement retiré, le type de contrat (20/20),
+  le télétravail flou laissé à `null`. Perdu : `requiredSkills` oublie maintenant des technologies (JUnit, Testcontainers,
+  TimescaleDB rangé en « apprécié »), et la séniorité se trompe sur « expérience confirmée (au moins 5 ans) » et sur un CDD.
+  D'où la règle : on compare champ par champ, jamais seulement le score global.
+- **Les montants progressent nettement** : le TJM n'est plus recopié en salaire (06 et 16), et « up to £550 » donne bien
+  un minimum `null`. Offres parfaites, tous champs : 4 → 7.
+- **Un effet de bord typique du few-shot** : sur l'offre 16 (« TJM : 650 € HT »), le modèle met `dailyRateMin` à `null`
+  comme dans l'exemple « jusqu'à 600 € ». Il a copié la forme de l'exemple au lieu d'appliquer la règle.
+  Le troisième exemple n'a que 2 compétences : il a peut-être aussi appris à en extraire moins.
+- **Coût : +45 % de tokens en entrée** (environ 750 par appel, les exemples), pour un temps presque identique : sur CPU,
+  c'est la génération des tokens de sortie qui domine, pas la lecture du prompt.
+- Erreurs restantes communes aux deux versions : LEAD manqué (02, 19), « Ingénier » mal recopié (03, 14), le calcul
+  « 5 500 € par mois × 12 » (12) et « jusqu'à 60 K€ » (09). Le calcul des montants relève du code, pas du prompt.
+
+Décision : la v2 est retenue pour les montants (le test d'hallucination), mais ses exemples sont à retravailler
+(un TJM fixe, une offre riche en compétences) avant une v3. Sur 20 offres, seuls les écarts de plusieurs offres comptent.
