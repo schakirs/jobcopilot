@@ -1,0 +1,646 @@
+{
+  "model": "llama3.1:8b",
+  "promptVersion": "extract-offer.v1",
+  "extractions": [
+    {
+      "id": "offer-01",
+      "attempts": 1,
+      "seconds": 275,
+      "inputTokens": 1664,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java senior",
+        "company": "Lumen Assurances",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java 21",
+          "Spring Boot",
+          "Hibernate",
+          "PostgreSQL"
+        ],
+        "niceToHaveSkills": [
+          "Kafka"
+        ],
+        "remote": "HYBRID",
+        "location": "Lyon",
+        "salaryMin": 55000,
+        "salaryMax": 65000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-02",
+      "attempts": 1,
+      "seconds": 84,
+      "inputTokens": 1669,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Tech Lead Java / Spring",
+        "company": "Cobalt Paiements",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Spring Cloud",
+          "Kubernetes",
+          "PostgreSQL",
+          "Redis"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "HYBRID",
+        "location": "Paris 9e",
+        "salaryMin": 78000,
+        "salaryMax": 78000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-03",
+      "attempts": 1,
+      "seconds": 82,
+      "inputTokens": 1659,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Ingénier(e) backend Java",
+        "company": "Vignoble Numérique",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Spring Batch",
+          "MySQL",
+          "JUnit",
+          "Testcontainers"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "HYBRID",
+        "location": "Bordeaux",
+        "salaryMin": null,
+        "salaryMax": null,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": null
+      }
+    },
+    {
+      "id": "offer-04",
+      "attempts": 1,
+      "seconds": 83,
+      "inputTokens": 1649,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Senior Backend Engineer (Java)",
+        "company": "Northwind Logistics",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Kafka",
+          "PostgreSQL"
+        ],
+        "niceToHaveSkills": [
+          "AWS",
+          "Terraform"
+        ],
+        "remote": "FULL_REMOTE",
+        "location": "Amsterdam",
+        "salaryMin": 70000,
+        "salaryMax": 85000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-05",
+      "attempts": 1,
+      "seconds": 88,
+      "inputTokens": 1670,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java confirmé",
+        "company": "Altitude Aéro Services",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "CONFIRMED",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Oracle"
+        ],
+        "niceToHaveSkills": [
+          "migration"
+        ],
+        "remote": "HYBRID",
+        "location": "Toulouse",
+        "salaryMin": 45000,
+        "salaryMax": 50000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-06",
+      "attempts": 1,
+      "seconds": 70,
+      "inputTokens": 1618,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java Spring senior",
+        "company": null,
+        "contractTypes": [
+          "FREELANCE"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Angular",
+          "PostgreSQL",
+          "GitLab CI"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "HYBRID",
+        "location": "Lille",
+        "salaryMin": 550,
+        "salaryMax": 600,
+        "dailyRateMin": 550,
+        "dailyRateMax": 600,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-07",
+      "attempts": 1,
+      "seconds": 86,
+      "inputTokens": 1667,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java senior",
+        "company": "Banque Lémanique Privée",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "OAuth2",
+          "Spring Security",
+          "PostgreSQL"
+        ],
+        "niceToHaveSkills": [
+          "Secteur bancaire"
+        ],
+        "remote": "HYBRID",
+        "location": "Genève",
+        "salaryMin": 120000,
+        "salaryMax": 140000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "CHF"
+      }
+    },
+    {
+      "id": "offer-08",
+      "attempts": 1,
+      "seconds": 82,
+      "inputTokens": 1659,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java junior",
+        "company": "Ruche Logicielle",
+        "contractTypes": [
+          "FIXED_TERM"
+        ],
+        "seniority": "JUNIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Thymeleaf",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "niceToHaveSkills": [
+          "Docker"
+        ],
+        "remote": "ON_SITE",
+        "location": "Lille",
+        "salaryMin": 35000,
+        "salaryMax": 38000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-09",
+      "attempts": 1,
+      "seconds": 106,
+      "inputTokens": 1831,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "développeur Java senior",
+        "company": "Breizh Énergies Vertes",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Kafka",
+          "TimescaleDB"
+        ],
+        "niceToHaveSkills": [
+          "bases de données temporelles"
+        ],
+        "remote": "HYBRID",
+        "location": "Rennes",
+        "salaryMin": 60000,
+        "salaryMax": 60000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-10",
+      "attempts": 1,
+      "seconds": 77,
+      "inputTokens": 1689,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Architecte / Lead développeur Java",
+        "company": null,
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "LEAD",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Kafka",
+          "OpenShift"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "HYBRID",
+        "location": "La Défense",
+        "salaryMin": 85000,
+        "salaryMax": 95000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-11",
+      "attempts": 1,
+      "seconds": 83,
+      "inputTokens": 1644,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java Spring Boot",
+        "company": "Piston Mobilité",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "CONFIRMED",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "niceToHaveSkills": [
+          "Kotlin",
+          "GraphQL",
+          "Kubernetes",
+          "AWS"
+        ],
+        "remote": "HYBRID",
+        "location": "Strasbourg",
+        "salaryMin": 48000,
+        "salaryMax": 55000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-12",
+      "attempts": 1,
+      "seconds": 75,
+      "inputTokens": 1641,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Lead Developer Java",
+        "company": "Orbite Santé",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "LEAD",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Spring Modulith",
+          "PostgreSQL",
+          "RabbitMQ"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "FULL_REMOTE",
+        "location": "Paris",
+        "salaryMin": 55000,
+        "salaryMax": 55000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-13",
+      "attempts": 1,
+      "seconds": 94,
+      "inputTokens": 1654,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java confirmé",
+        "company": "Estuaire Data",
+        "contractTypes": [
+          "FIXED_TERM"
+        ],
+        "seniority": "CONFIRMED",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "MongoDB"
+        ],
+        "niceToHaveSkills": [
+          "Elasticsearch"
+        ],
+        "remote": "HYBRID",
+        "location": "Nantes",
+        "salaryMin": 42000,
+        "salaryMax": 48000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-14",
+      "attempts": 1,
+      "seconds": 87,
+      "inputTokens": 1646,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Ingénier logiciel Java senior",
+        "company": "Quantix Énergie",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java 21",
+          "Spring Boot",
+          "programmation concurrente",
+          "Kafka"
+        ],
+        "niceToHaveSkills": [
+          "Rust",
+          "Grafana"
+        ],
+        "remote": "HYBRID",
+        "location": "Grenoble",
+        "salaryMin": 80000,
+        "salaryMax": 80000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-15",
+      "attempts": 1,
+      "seconds": 105,
+      "inputTokens": 1646,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Senior Java Developer",
+        "company": "Calanque Software",
+        "contractTypes": [
+          "PERMANENT"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL"
+        ],
+        "niceToHaveSkills": [
+          "Quarkus"
+        ],
+        "remote": "ON_SITE",
+        "location": "Marseille",
+        "salaryMin": 60000,
+        "salaryMax": 70000,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-16",
+      "attempts": 1,
+      "seconds": 107,
+      "inputTokens": 1632,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java / Spring Boot senior",
+        "company": "Atelier Numérique du Rhône",
+        "contractTypes": [
+          "FREELANCE"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL",
+          "Docker",
+          "GitHub Actions"
+        ],
+        "niceToHaveSkills": [
+          "React"
+        ],
+        "remote": "FULL_REMOTE",
+        "location": "Lyon",
+        "salaryMin": 650,
+        "salaryMax": 650,
+        "dailyRateMin": 650,
+        "dailyRateMax": 650,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "offer-17",
+      "attempts": 1,
+      "seconds": 70,
+      "inputTokens": 1600,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Contract Java Developer",
+        "company": "Thamesbridge Insurance",
+        "contractTypes": [
+          "FREELANCE"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Oracle",
+          "Jenkins"
+        ],
+        "niceToHaveSkills": [
+          "Camunda"
+        ],
+        "remote": "HYBRID",
+        "location": "London",
+        "salaryMin": null,
+        "salaryMax": null,
+        "dailyRateMin": 550,
+        "dailyRateMax": 550,
+        "currency": "GBP"
+      }
+    },
+    {
+      "id": "offer-18",
+      "attempts": 1,
+      "seconds": 97,
+      "inputTokens": 1637,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java",
+        "company": "Garrigue Santé",
+        "contractTypes": [
+          "FIXED_TERM"
+        ],
+        "seniority": "CONFIRMED",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL"
+        ],
+        "niceToHaveSkills": [
+          "FHIR"
+        ],
+        "remote": "HYBRID",
+        "location": "Montpellier",
+        "salaryMin": null,
+        "salaryMax": null,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": null
+      }
+    },
+    {
+      "id": "offer-19",
+      "attempts": 1,
+      "seconds": 67,
+      "inputTokens": 1630,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Architecte Java",
+        "company": null,
+        "contractTypes": [
+          "FREELANCE"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "Kafka",
+          "Kubernetes",
+          "AWS"
+        ],
+        "niceToHaveSkills": [],
+        "remote": "HYBRID",
+        "location": "Paris",
+        "salaryMin": null,
+        "salaryMax": null,
+        "dailyRateMin": null,
+        "dailyRateMax": null,
+        "currency": null
+      }
+    },
+    {
+      "id": "offer-20",
+      "attempts": 1,
+      "seconds": 95,
+      "inputTokens": 1626,
+      "outputTokens": null,
+      "errors": [],
+      "offer": {
+        "title": "Développeur Java senior",
+        "company": "Mistral Analytics",
+        "contractTypes": [
+          "PERMANENT",
+          "FIXED_TERM"
+        ],
+        "seniority": "SENIOR",
+        "requiredSkills": [
+          "Java",
+          "Spring Boot",
+          "ClickHouse",
+          "Kafka"
+        ],
+        "niceToHaveSkills": [
+          "Python"
+        ],
+        "remote": "HYBRID",
+        "location": "Marseille",
+        "salaryMin": 58000,
+        "salaryMax": 66000,
+        "dailyRateMin": 500,
+        "dailyRateMax": 550,
+        "currency": "EUR"
+      }
+    }
+  ]
+}
