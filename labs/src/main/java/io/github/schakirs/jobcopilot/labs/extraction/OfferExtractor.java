@@ -17,7 +17,7 @@ import tools.jackson.databind.node.ObjectNode;
  *
  * <ol>
  *   <li>The system prompt carries the instructions and the generated schema; the offer goes in the user message,
- *       between {@code <offre>} tags, so that the model can tell data from instructions.</li>
+ *       normally between {@code <offre>} tags, so that the model can tell data from instructions.</li>
  *   <li>The same schema goes in the request: the provider constrains the decoding (form).</li>
  *   <li>The answer is parsed and validated (content). If it fails, the invalid answer and the precise errors are
  *       appended to the conversation and the model tries again, at most {@value #MAX_ATTEMPTS} calls in all.
@@ -49,7 +49,7 @@ public final class OfferExtractor {
     public ExtractionResult extract(String offerText) {
         List<Message> conversation = new ArrayList<>(List.of(
                 Message.system(systemPrompt),
-                Message.user("<offre>\n" + offerText.strip() + "\n</offre>")));
+                Message.user(prompts.offerMessage().replace("{{offre}}", offerText.strip()))));
         long inputTokens = 0;
         long outputTokens = 0;
         List<String> errors = List.of();

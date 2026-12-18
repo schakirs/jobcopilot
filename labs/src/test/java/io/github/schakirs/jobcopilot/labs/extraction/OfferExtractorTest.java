@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 class OfferExtractorTest {
 
     private static final ExtractionPrompts PROMPTS = new ExtractionPrompts("extract-offer.test",
-            "Extrais l'offre. Schéma : {{schema}}", "Invalide :\n{{errors}}");
+            "Extrais l'offre. Schéma : {{schema}}", "Invalide :\n{{errors}}", "<offre>\n{{offre}}\n</offre>");
 
     private static final String VALID = """
             {"title": "Développeur Java senior", "company": "Acme Fictive", "contractTypes": ["PERMANENT"],

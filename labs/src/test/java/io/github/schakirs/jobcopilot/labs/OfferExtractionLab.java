@@ -31,7 +31,8 @@ class OfferExtractionLab {
     private final OllamaClient ollama = new OllamaClient(OllamaConfig.fromEnv());
     private final ExtractionPrompts prompts = new ExtractionPrompts(promptVersion,
             LabResources.read("prompts/" + promptVersion + ".md"),
-            LabResources.read("prompts/extract-offer-correction.v1.md"));
+            LabResources.read("prompts/extract-offer-correction.v1.md"),
+            LabResources.read("prompts/offer-message.v1.md"));
     private final OfferExtractor extractor = new OfferExtractor(ollama::chat, prompts);
     private final JsonMapper mapper = JsonMapper.shared();
 
