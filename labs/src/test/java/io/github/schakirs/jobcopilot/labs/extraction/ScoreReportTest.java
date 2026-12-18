@@ -32,7 +32,7 @@ class ScoreReportTest {
         Map<String, JobOffer> expected = expectedOffers();
         Map<Path, List<ScoreReport.Column>> columnsByModel = new TreeMap<>();
         try (Stream<Path> files = Files.walk(RESULTS)) {
-            for (Path file : files.filter(f -> f.toString().endsWith(".json")).sorted().toList()) {
+            for (Path file : files.filter(f -> f.getFileName().toString().startsWith("extract-offer")).sorted().toList()) {
                 ExtractionRun run = mapper.readValue(file.toFile(), ExtractionRun.class);
                 assertThat(run.entriesById()).as(file.toString()).containsOnlyKeys(expected.keySet());
                 columnsByModel.computeIfAbsent(file.getParent(), k -> new java.util.ArrayList<>())
