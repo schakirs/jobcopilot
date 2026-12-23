@@ -1,0 +1,6 @@
+spring:
+  ai:
+    ollama:
+      init:
+        # Tests never reach Ollama: no model download at startup
+        pull-model-strategy: never
