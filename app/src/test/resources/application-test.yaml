@@ -4,3 +4,6 @@ spring:
       init:
         # Tests never reach Ollama: no model download at startup
         pull-model-strategy: never
+    anthropic:
+      # Fake key: the context starts, no test ever calls the Anthropic API
+      api-key: test-key-not-used

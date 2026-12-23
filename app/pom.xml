@@ -45,10 +45,15 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- Local model (Ollama): auto-configures OllamaChatModel. The cloud model arrives with JC-3.2. -->
+        <!-- Local model (Ollama): auto-configures OllamaChatModel -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-ollama</artifactId>
+        </dependency>
+        <!-- Cloud model (Anthropic): public data only, the key comes from ANTHROPIC_API_KEY -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-anthropic</artifactId>
         </dependency>
 
         <!-- Starts compose.yaml (Postgres + pgvector, Ollama) on spring-boot:run -->
