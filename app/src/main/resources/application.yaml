@@ -1,12 +1,19 @@
 spring:
   application:
     name: jobcopilot
+  config:
+    # Local secrets (ANTHROPIC_API_KEY) from the .env file at the repository root, ignored by Git
+    import: optional:file:../.env[.properties]
   docker:
     compose:
       # spring-boot:run is launched from app/, compose.yaml lives at the repository root
       file: ../compose.yaml
       lifecycle-management: start-only
   ai:
+    chat:
+      client:
+        # Two models: the ChatClient beans are built in platform.ChatClientsConfiguration
+        enabled: false
     ollama:
       # No base-url: spring-ai-spring-boot-docker-compose reads it from the Ollama container
       init:
@@ -17,6 +24,14 @@ spring:
         # Spring AI 2.0 moved the options one level up: spring.ai.ollama.chat.options.* is deprecated
         model: llama3.1:8b
         temperature: 0.1
+    anthropic:
+      # From the environment (or a .env file, ignored by Git): never in the repository
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        # Cheapest model by default; JC-3.6 compares it with the local model
+        model: claude-haiku-5-5
+        temperature: 0.1
+        max-tokens: 2048
 
 management:
   endpoints:

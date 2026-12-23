@@ -3,6 +3,8 @@ package io.github.schakirs.jobcopilot;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.anthropic.AnthropicChatModel;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,7 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 /**
  * Starts the whole application against a real Postgres (Testcontainers).
- * Ollama is configured but never called: no model is needed in CI.
+ * Ollama and Anthropic are configured but never called: no model or real key is needed in CI.
  */
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
@@ -24,6 +26,15 @@ class JobCopilotApplicationTests {
 
     @Autowired
     OllamaChatModel ollamaChatModel;
+
+    @Autowired
+    AnthropicChatModel anthropicChatModel;
+
+    @Autowired
+    ChatClient localClient;
+
+    @Autowired
+    ChatClient cloudClient;
 
     @Test
     void appliesFlywayMigrations() {
@@ -38,5 +49,15 @@ class JobCopilotApplicationTests {
     void configuresTheLocalChatModel() {
         assertThat(ollamaChatModel.getOptions().getModel()).isEqualTo("llama3.1:8b");
         assertThat(ollamaChatModel.getOptions().getTemperature()).isEqualTo(0.1);
+    }
+
+    @Test
+    void configuresTheCloudChatModel() {
+        assertThat(anthropicChatModel.getOptions().getModel()).isEqualTo("claude-haiku-5-5");
+    }
+
+    @Test
+    void buildsOneChatClientPerModel() {
+        assertThat(localClient).isNotNull().isNotSameAs(cloudClient);
     }
 }
