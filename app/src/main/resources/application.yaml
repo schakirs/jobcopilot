@@ -6,3 +6,21 @@ spring:
       # spring-boot:run is launched from app/, compose.yaml lives at the repository root
       file: ../compose.yaml
       lifecycle-management: start-only
+  ai:
+    ollama:
+      # No base-url: spring-ai-spring-boot-docker-compose reads it from the Ollama container
+      init:
+        # First start downloads the model into the ollama-data volume (about 5 GB), then reuses it
+        pull-model-strategy: when_missing
+        timeout: 30m
+      chat:
+        # Spring AI 2.0 moved the options one level up: spring.ai.ollama.chat.options.* is deprecated
+        model: llama3.1:8b
+        temperature: 0.1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # health for the infrastructure, metrics for the token counter of JC-3.5
+        include: health,metrics
