@@ -14,6 +14,11 @@ spring:
       client:
         # Two models: the ChatClient beans are built in platform.ChatClientsConfiguration
         enabled: false
+      memory:
+        repository:
+          jdbc:
+            # The table comes from Flyway (V3__chat_memory.sql), never from Spring AI
+            initialize-schema: never
     ollama:
       # No base-url: spring-ai-spring-boot-docker-compose reads it from the Ollama container
       init:
