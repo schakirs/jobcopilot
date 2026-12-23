@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -29,7 +30,7 @@ class ChatClientsConfigurationTest {
         when(model.call(any(Prompt.class)))
                 .thenReturn(new ChatResponse(List.of(new Generation(new AssistantMessage("Bonjour")))));
 
-        String answer = ChatClientsConfiguration.client(model).prompt().user("Salut").call().content();
+        String answer = ChatClientsConfiguration.client(model, new SimpleMeterRegistry(), "local").prompt().user("Salut").call().content();
 
         assertThat(answer).isEqualTo("Bonjour");
         ArgumentCaptor<Prompt> prompt = ArgumentCaptor.forClass(Prompt.class);

@@ -1,5 +1,6 @@
 package io.github.schakirs.jobcopilot.platform;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.ai.anthropic.AnthropicChatModel;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -24,8 +25,8 @@ class ChatClientsConfiguration {
      * personal data (resume, profile, notes).
      */
     @Bean
-    ChatClient localClient(OllamaChatModel model) {
-        return client(model);
+    ChatClient localClient(OllamaChatModel model, MeterRegistry registry) {
+        return client(model, registry, "local");
     }
 
     /**
@@ -33,14 +34,17 @@ class ChatClientsConfiguration {
      * through this client unless it is explicitly configured to.
      */
     @Bean
-    ChatClient cloudClient(AnthropicChatModel model) {
-        return client(model);
+    ChatClient cloudClient(AnthropicChatModel model, MeterRegistry registry) {
+        return client(model, registry, "cloud");
     }
 
-    static ChatClient client(ChatModel model) {
+    static ChatClient client(ChatModel model, MeterRegistry registry, String name) {
         return ChatClient.builder(model)
-                // Logs each request and response at DEBUG (logging.level.org.springframework.ai.chat.client.advisor)
-                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .defaultAdvisors(
+                        // Logs each request and response at DEBUG (logging.level.org.springframework.ai.chat.client.advisor)
+                        new SimpleLoggerAdvisor(),
+                        // Tokens and latency per client and feature (jobcopilot.tokens, jobcopilot.llm.latency)
+                        new TokenUsageAdvisor(registry, name))
                 .build();
     }
 }

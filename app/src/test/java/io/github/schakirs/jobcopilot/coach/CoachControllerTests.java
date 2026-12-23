@@ -15,6 +15,8 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.MessageType;
+import org.springframework.ai.chat.metadata.ChatResponseMetadata;
+import org.springframework.ai.chat.metadata.DefaultUsage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -59,7 +61,7 @@ class CoachControllerTests {
     void simulateTheModel() {
         jdbc.sql("delete from spring_ai_chat_memory").update();
         when(model.getOptions()).thenReturn(OllamaChatOptions.builder().build());
-        when(model.call(any(Prompt.class))).thenReturn(answer("Question 1 : pourquoi Spring AI ?"));
+        when(model.call(any(Prompt.class))).thenReturn(answer("Question 1 : pourquoi Spring AI ?", 300, 40));
     }
 
     @Test
@@ -106,6 +108,17 @@ class CoachControllerTests {
     }
 
     @Test
+    void publishesTheTokensOfTheCoachInTheActuator() {
+        assertThat(chat(CONVERSATION, "Bonjour")).hasStatusOk();
+
+        assertThat(mvc.get().uri("/actuator/metrics/jobcopilot.tokens?tag=feature:coach&tag=type:input&tag=client:local"))
+                .hasStatusOk()
+                .bodyJson()
+                .hasPathSatisfying("$.measurements[0].value", v -> v.assertThat().asNumber().satisfies(
+                        n -> assertThat(n.doubleValue()).isGreaterThanOrEqualTo(300)));
+    }
+
+    @Test
     void rejectsAnInvalidConversationId() {
         assertThat(chat("pas-un-uuid", "Bonjour")).hasStatus(HttpStatus.BAD_REQUEST);
     }
@@ -123,5 +136,10 @@ class CoachControllerTests {
 
     private static ChatResponse answer(String text) {
         return new ChatResponse(List.of(new Generation(new AssistantMessage(text))));
+    }
+
+    private static ChatResponse answer(String text, int input, int output) {
+        return new ChatResponse(List.of(new Generation(new AssistantMessage(text))),
+                ChatResponseMetadata.builder().model("llama3.1:8b").usage(new DefaultUsage(input, output)).build());
     }
 }

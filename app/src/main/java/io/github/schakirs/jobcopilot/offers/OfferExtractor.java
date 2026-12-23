@@ -3,6 +3,7 @@ package io.github.schakirs.jobcopilot.offers;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import io.github.schakirs.jobcopilot.platform.TokenUsageAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.ClassPathResource;
@@ -38,6 +39,7 @@ class OfferExtractor {
         return chatClient.prompt()
                 .system(systemPrompt)
                 .user(offerMessage.replace("{{offre}}", offerText.strip()))
+                .advisors(a -> a.param(TokenUsageAdvisor.FEATURE, "offers"))
                 .call()
                 .entity(converter, spec -> spec.useProviderStructuredOutput().validateSchema());
     }
