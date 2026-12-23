@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.UUID;
+import io.github.schakirs.jobcopilot.platform.TokenUsageAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -51,7 +52,8 @@ class CoachController {
     private ChatClient.ChatClientRequestSpec prompt(String conversationId, String text) {
         return coachClient.prompt()
                 .user(text)
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId));
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId)
+                        .param(TokenUsageAdvisor.FEATURE, "coach"));
     }
 
     record CoachMessage(
