@@ -1,0 +1,3 @@
+<offre>
+{{offre}}
+</offre>
