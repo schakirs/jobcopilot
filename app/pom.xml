@@ -14,6 +14,11 @@
     <name>JobCopilot App</name>
     <description>Spring Boot application, organised as Spring Modulith modules.</description>
 
+    <properties>
+        <!-- Labs that call real models (Ollama, Anthropic) stay out of the build: ./mvnw -pl app test -Pllm -->
+        <app.excludedGroups>llm</app.excludedGroups>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -118,6 +123,29 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <excludedGroups>${app.excludedGroups}</excludedGroups>
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/*Tests.java</include>
+                        <include>**/*Lab.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Run only the LLM labs (Ollama running, ANTHROPIC_API_KEY set): ./mvnw -pl app test -Pllm -->
+        <profile>
+            <id>llm</id>
+            <properties>
+                <app.excludedGroups/>
+                <groups>llm</groups>
+            </properties>
+        </profile>
+    </profiles>
 </project>
