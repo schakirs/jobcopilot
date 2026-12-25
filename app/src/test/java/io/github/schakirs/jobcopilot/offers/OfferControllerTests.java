@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
+import io.github.schakirs.jobcopilot.FakeEmbeddingModel;
 import io.github.schakirs.jobcopilot.TestcontainersConfiguration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration.class)
+@Import({TestcontainersConfiguration.class, FakeEmbeddingModel.Configuration.class})
 @ActiveProfiles("test")
 class OfferControllerTests {
 
