@@ -1,0 +1,14 @@
+Senior Frontend Engineer (JavaScript) — Silverbrook Media, Dublin
+
+Silverbrook Media is a fictional streaming company building a video player for the web.
+
+What you will do:
+- build user interfaces in JavaScript, TypeScript and Vue.js;
+- improve loading time and accessibility;
+- work closely with designers and product managers.
+
+What we are looking for:
+- 6+ years of experience in frontend development;
+- strong knowledge of browser APIs, CSS and testing with Playwright.
+
+We offer: a permanent contract, €70,000 – €80,000 gross per year, fully remote within Ireland.
