@@ -52,8 +52,6 @@ class EmbeddingModelLab {
 
     private static final Path RESULTS = Path.of("results");
 
-    private final String baseUrl = Objects.requireNonNullElse(System.getenv("OLLAMA_BASE_URL"), "http://localhost:11434");
-
     @Test
     void compares_the_embedding_models_on_the_annotated_offers() throws IOException {
         MatchingDataset dataset = MatchingDataset.load();
@@ -65,13 +63,7 @@ class EmbeddingModelLab {
     }
 
     private Result run(Candidate candidate, MatchingDataset dataset) {
-        EmbeddingModel model = OllamaEmbeddingModel.builder()
-                .ollamaApi(OllamaApi.builder().baseUrl(baseUrl).build())
-                // truncate(false): a text that is too long fails, instead of being cut silently
-                .options(OllamaEmbeddingOptions.builder().model(candidate.model()).truncate(false).build())
-                .modelManagementOptions(ModelManagementOptions.builder()
-                        .pullModelStrategy(PullModelStrategy.WHEN_MISSING).timeout(Duration.ofMinutes(30)).build())
-                .build();
+        EmbeddingModel model = ollama(candidate.model());
 
         // First call: also loads the model in memory, so it stays out of the timing
         float[] profile = model.embed(candidate.queryPrefix() + dataset.profile());
@@ -84,6 +76,17 @@ class EmbeddingModelLab {
         }
         double millis = (System.nanoTime() - start) / 1e6 / dataset.offers().size();
         return new Result(candidate, profile.length, millis, new Ranking(ranked));
+    }
+
+    static EmbeddingModel ollama(String model) {
+        String baseUrl = Objects.requireNonNullElse(System.getenv("OLLAMA_BASE_URL"), "http://localhost:11434");
+        return OllamaEmbeddingModel.builder()
+                .ollamaApi(OllamaApi.builder().baseUrl(baseUrl).build())
+                // truncate(false): a text that is too long fails, instead of being cut silently
+                .options(OllamaEmbeddingOptions.builder().model(model).truncate(false).build())
+                .modelManagementOptions(ModelManagementOptions.builder()
+                        .pullModelStrategy(PullModelStrategy.WHEN_MISSING).timeout(Duration.ofMinutes(30)).build())
+                .build();
     }
 
     private static String report(List<Result> results) {

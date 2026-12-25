@@ -1,0 +1,9 @@
+{
+  "targetRoles": ["Développeur backend Java / Spring senior"],
+  "skills": ["Java", "Spring Boot 3", "Spring Security", "Hibernate", "PostgreSQL", "Kafka", "API REST", "Docker", "JUnit", "Testcontainers", "GitLab CI", "Kubernetes", "AWS", "Angular"],
+  "languages": ["Français", "Anglais"],
+  "experiences": [
+    {"title": "Développeur backend senior", "startDate": "2022-03", "endDate": null, "summary": "Découpage d'une application monolithique de facturation en services Spring Boot, Échanges asynchrones avec Kafka, optimisation de requêtes PostgreSQL"},
+    {"title": "Développeur Java", "startDate": "2018-09", "endDate": "2022-02", "summary": "API REST pour des clients de l'assurance et de la logistique, Reprise d'applications anciennes, mise en place de tests d'intégration"}
+  ]
+}
