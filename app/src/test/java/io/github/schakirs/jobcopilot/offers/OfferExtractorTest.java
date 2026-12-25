@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import io.github.schakirs.jobcopilot.platform.RecordOutputConverter;
 import io.github.schakirs.jobcopilot.platform.TokenUsageAdvisor;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -63,7 +64,7 @@ class OfferExtractorTest {
 
     @Test
     void schemaKeepsTheRecordOrderAndAllowsNullScalars() {
-        String schema = JobOfferOutputConverter.generateSchema();
+        String schema = new RecordOutputConverter<>(JobOffer.class).getJsonSchema();
 
         assertThat(schema.indexOf("\"title\"")).isLessThan(schema.indexOf("\"salaryMin\""));
         assertThat(schema).containsPattern("\"salaryMin\"\\s*:\\s*\\{\\s*\"type\"\\s*:\\s*\\[\\s*\"integer\",\\s*\"null\"");

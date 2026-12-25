@@ -34,4 +34,11 @@ Prerequisites: JDK 25 and Docker.
 ./mvnw -pl app spring-boot:run   # starts Postgres + pgvector and Ollama from compose.yaml, then the app on :8080
 ```
 
+Import a resume (PDF, read by the local model only) and read the profile back. A fictional one is provided:
+
+```bash
+curl -F file=@app/src/test/resources/profile/cv-fictif.pdf localhost:8080/api/profile/cv
+curl localhost:8080/api/profile
+```
+
 API keys (for example `ANTHROPIC_API_KEY`) are read from environment variables and never committed.

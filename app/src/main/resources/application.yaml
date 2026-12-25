@@ -4,6 +4,11 @@ spring:
   config:
     # Local secrets (ANTHROPIC_API_KEY) from the .env file at the repository root, ignored by Git
     import: optional:file:../.env[.properties]
+  servlet:
+    multipart:
+      # A resume in PDF (JC-4.1); the default is 1 MB
+      max-file-size: 5MB
+      max-request-size: 5MB
   docker:
     compose:
       # spring-boot:run is launched from app/, compose.yaml lives at the repository root
