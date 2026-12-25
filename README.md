@@ -41,4 +41,10 @@ curl -F file=@app/src/test/resources/profile/cv-fictif.pdf localhost:8080/api/pr
 curl localhost:8080/api/profile
 ```
 
+Each new offer gets its embedding (`bge-m3`) in the background. After a change of embedding model, or for older offers:
+
+```bash
+curl -X POST localhost:8080/api/matching/reindex
+```
+
 API keys (for example `ANTHROPIC_API_KEY`) are read from environment variables and never committed.

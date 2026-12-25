@@ -9,6 +9,10 @@ spring:
       # A resume in PDF (JC-4.1); the default is 1 MB
       max-file-size: 5MB
       max-request-size: 5MB
+  modulith:
+    events:
+      # An event whose listener failed (Ollama stopped, for example) is sent again at the next start
+      republish-outstanding-events-on-restart: true
   docker:
     compose:
       # spring-boot:run is launched from app/, compose.yaml lives at the repository root
@@ -34,6 +38,12 @@ spring:
         # Spring AI 2.0 moved the options one level up: spring.ai.ollama.chat.options.* is deprecated
         model: llama3.1:8b
         temperature: 0.1
+      embedding:
+        # Chosen in JC-4.4 (app/results/embeddings.md). Changing it: new column size (V5) and POST /api/matching/reindex
+        model: bge-m3
+        # A long offer must fit; if it does not, fail instead of cutting the text silently
+        num-ctx: 8192
+        truncate: false
     anthropic:
       # From the environment (or a .env file, ignored by Git): never in the repository
       api-key: ${ANTHROPIC_API_KEY:}
