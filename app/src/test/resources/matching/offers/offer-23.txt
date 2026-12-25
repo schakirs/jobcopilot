@@ -1,0 +1,12 @@
+Développeur backend PHP senior (H/F) — Tournesol Voyages, Toulouse
+
+Tournesol Voyages (agence fictive) refond sa plateforme de réservation de séjours.
+
+Missions :
+- développer des API REST en PHP 8 et Symfony ;
+- optimiser les requêtes PostgreSQL ;
+- écrire des tests automatisés et participer aux revues de code.
+
+Profil : 7 ans d'expérience en développement backend, maîtrise de Symfony, Doctrine, PostgreSQL et Docker.
+
+Contrat : CDI. Salaire : 50-58 K€ brut annuel. Télétravail : 2 jours par semaine.

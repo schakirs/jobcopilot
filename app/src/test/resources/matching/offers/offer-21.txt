@@ -1,0 +1,12 @@
+Développeur front-end React senior (H/F) — Papier Lune, Lyon
+
+Papier Lune (société fictive) édite une boutique en ligne pour les librairies indépendantes.
+
+Missions :
+- développer les écrans du site en React et TypeScript ;
+- faire vivre le design system avec l'équipe produit ;
+- améliorer l'accessibilité et les temps d'affichage.
+
+Profil : 6 ans d'expérience en développement front-end, maîtrise de React, TypeScript et CSS. Une expérience de Next.js est un plus.
+
+Contrat : CDI. Salaire : 52-60 K€ brut annuel. Télétravail : 3 jours par semaine.

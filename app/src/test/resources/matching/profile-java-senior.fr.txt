@@ -1,0 +1,15 @@
+Camille Exemple — Développeur backend Java / Spring senior
+
+Profil fictif, écrit pour les tests de JobCopilot.
+
+Huit ans d'expérience dans le développement d'applications de gestion et de services web. Je cherche un poste ou une mission de développeur senior, avec une forte part de code. Je ne cherche pas de rôle de management.
+
+Compétences principales : Java, Spring Boot, Spring Security, Hibernate, PostgreSQL, Kafka, API REST, Docker.
+Pratiques : tests automatisés avec JUnit et Testcontainers, revue de code, intégration continue.
+Notions : Kubernetes, AWS, Angular.
+
+Expériences
+- Développeur backend senior, éditeur de logiciels de facturation (4 ans) : découpage d'une application monolithique en services Spring Boot, échanges asynchrones avec Kafka, optimisation de requêtes PostgreSQL.
+- Développeur Java, société de services (4 ans) : API REST pour des clients de l'assurance et de la logistique, reprise d'applications anciennes, mise en place de tests d'intégration.
+
+Langues : français, anglais professionnel.

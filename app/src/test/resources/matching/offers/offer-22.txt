@@ -1,0 +1,12 @@
+Data engineer senior (H/F) — Marée Analytique, Nantes
+
+Marée Analytique (entreprise fictive) construit des tableaux de bord pour la pêche durable.
+
+Missions :
+- concevoir des pipelines de données en Python et Spark ;
+- orchestrer les traitements avec Airflow ;
+- modéliser l'entrepôt de données dans BigQuery.
+
+Profil : 5 ans d'expérience en ingénierie de la donnée, maîtrise de Python, SQL et Spark. Des notions de Kafka sont appréciées.
+
+Contrat : CDI. Salaire : 55-62 K€ brut annuel. Télétravail : 2 jours par semaine.
