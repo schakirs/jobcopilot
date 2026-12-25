@@ -34,3 +34,20 @@ Lecture du run du 2026-12-25 (CPU, 4 cœurs) :
   L'embedding d'une offre est calculé une seule fois, à sa création : c'est acceptable.
 
 Prudence : un seul profil et 26 offres. Les écarts de quelques points ne sont pas un signal, ceux-ci sont larges.
+
+# Résultats de ProfileMatchingLab (JC-4.3)
+
+`profile-matching.md` mesure, avec `bge-m3` et les 26 offres annotées, l'effet du profil structuré et du filtre de séniorité.
+La séniorité est celle extraite par `llama3.1:8b` au module 2, erreurs comprises.
+
+```
+./mvnw -pl app test -Pllm -Dtest=ProfileMatchingLab
+```
+
+- **Le filtre fait passer le rappel@10 de 64 % à 82 %** (91 % au mieux, car 11 offres sont pertinentes pour 10 places).
+- **Le profil structuré vaut le CV entier** sans filtre, et fait un peu mieux avec (9 contre 8, un écart d'une seule offre).
+- **Un filtre dépend de l'extraction** : l'offre 03, pertinente, est perdue, car le modèle a lu CONFIRMED au lieu de SENIOR.
+  À l'inverse, l'offre 02 (tech lead lue SENIOR) reste dans la liste.
+
+Prudence : les étiquettes tiennent compte du niveau, donc un filtre sur le niveau aide par construction. La mesure montre
+surtout qu'il aide encore malgré les erreurs d'extraction.

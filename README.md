@@ -47,4 +47,10 @@ Each new offer gets its embedding (`bge-m3`) in the background. After a change o
 curl -X POST localhost:8080/api/matching/reindex
 ```
 
+The 10 offers closest to the profile, with optional filters (`contract`, `remote`, `seniority`, `minDailyRate`):
+
+```bash
+curl 'localhost:8080/api/offers/matches?contract=FREELANCE&minDailyRate=500'
+```
+
 API keys (for example `ANTHROPIC_API_KEY`) are read from environment variables and never committed.
