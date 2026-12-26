@@ -51,3 +51,26 @@ La séniorité est celle extraite par `llama3.1:8b` au module 2, erreurs compris
 
 Prudence : les étiquettes tiennent compte du niveau, donc un filtre sur le niveau aide par construction. La mesure montre
 surtout qu'il aide encore malgré les erreurs d'extraction.
+
+# Résultats de HnswLab (JC-4.5)
+
+`hnsw.md` compare la recherche exacte et l'index HNSW sur 50 000 vecteurs synthétiques de 1 024 dimensions, dans un
+Postgres jetable. Docker suffit, aucun modèle n'est appelé (environ 2 minutes) :
+
+```
+./mvnw -pl app test -Pbench -Dtest=HnswLab
+```
+
+Lecture du run du 2026-12-26 (4 cœurs, tout tient en mémoire), sur les offres qui se ressemblent, le cas le plus dur :
+
+- **HNSW est environ 70 fois plus rapide** : 2 ms au lieu de 145 ms, pour un rappel@10 de 98 %.
+- **`ef_search` échange du temps contre du rappel** : de 40 à 200, on passe de 2,0 à 4,3 ms et de 97,9 à 99,1 %.
+- **Avec un filtre qui garde 10 % des lignes, on reçoit 3,9 offres au lieu de 10.** `iterative_scan` en rend 10, en 3 ms,
+  mais le rappel n'est que de 90 % : la liste est complète, pas parfaite.
+- **Filtrer puis comparer exactement prend 20 ms**, sans rien perdre. Sur ce volume, c'est une bonne option.
+- **Le coût** : 30 s de construction, et un index (391 Mo) plus gros que les données (266 Mo).
+
+Décision pour JobCopilot : **pas d'index**. Avec quelques centaines d'offres, la recherche exacte est instantanée et parfaite.
+À réévaluer quand elle dépassera la latence acceptable : ici, 145 ms pour 50 000 offres.
+
+Prudence : les vecteurs sont synthétiques. Le rappel dépend des données, donc il se mesure sur les siennes.
