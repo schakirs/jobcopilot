@@ -16,7 +16,7 @@
 
     <properties>
         <!-- Labs that call real models (Ollama, Anthropic) stay out of the build: ./mvnw -pl app test -Pllm -->
-        <app.excludedGroups>llm</app.excludedGroups>
+        <app.excludedGroups>llm | bench</app.excludedGroups>
         <!-- Same version as Spring AI 2.0.4's own PDF reader -->
         <pdfbox.version>3.0.7</pdfbox.version>
     </properties>
@@ -158,6 +158,14 @@
             <properties>
                 <app.excludedGroups/>
                 <groups>llm</groups>
+            </properties>
+        </profile>
+        <!-- Run only the database benchmarks (Docker running, no model): ./mvnw -pl app test -Pbench -->
+        <profile>
+            <id>bench</id>
+            <properties>
+                <app.excludedGroups/>
+                <groups>bench</groups>
             </properties>
         </profile>
     </profiles>
